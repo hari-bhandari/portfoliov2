@@ -8,7 +8,12 @@ import Seo, { personJsonLd } from "../components/Seo"
 import TerrainFigure from "../components/scene/TerrainFigure"
 import ProjectCard from "../components/ProjectCard"
 import experience from "../content/experience.json"
-import { InspectionLoop, PubGrid, PublicationCard } from "../components/research"
+import log from "../content/log.json"
+import { Equation, PubGrid, PublicationCard, Questions } from "../components/research"
+import SafeScoutFigure from "../components/SafeScoutFigure"
+import LogList from "../components/LogList"
+import { IntegrationsTicker, Ladder, Stats, integrationCount } from "../components/dashing"
+import { Words } from "../components/motion"
 import { Arrow, Button, Container, Eyebrow, Section, SectionHeading, TextLink, bp } from "../components/ui"
 
 const rise = keyframes`
@@ -16,8 +21,29 @@ const rise = keyframes`
   to { opacity: 1; transform: none; }
 `
 
+const drift = keyframes`
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.12); }
+`
+
 const Hero = styled.section`
   position: relative;
+
+  /* A slow, warm glow behind the terrain: atmosphere, not decoration to read. */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -20%;
+    right: -10%;
+    width: min(70vw, 900px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    filter: blur(20px);
+    animation: ${drift} 16s var(--ease-in-out) infinite alternate;
+    pointer-events: none;
+  }
   min-height: min(100svh, 940px);
   display: flex;
   align-items: center;
@@ -38,17 +64,14 @@ const HeroCopy = styled.div`
   display: grid;
   gap: 28px;
 
-  > * {
-    animation: ${rise} 0.8s var(--ease) both;
-  }
-  > *:nth-child(2) {
-    animation-delay: 0.06s;
+  > *:not(h1) {
+    animation: ${rise} 0.9s var(--ease) both;
   }
   > *:nth-child(3) {
-    animation-delay: 0.12s;
+    animation-delay: 0.55s;
   }
   > *:nth-child(4) {
-    animation-delay: 0.18s;
+    animation-delay: 0.68s;
   }
 
   h1 {
@@ -56,16 +79,16 @@ const HeroCopy = styled.div`
     line-height: 1;
     letter-spacing: -0.035em;
   }
-  h1 span {
+  h1 > span {
     display: block;
   }
   ${bp.lg} {
-    h1 span,
-    h1 em {
+    h1 > span,
+    h1 > em {
       white-space: nowrap;
     }
   }
-  h1 em {
+  h1 > em {
     display: block;
     font-style: italic;
     color: var(--text-muted);
@@ -142,109 +165,6 @@ const Now = styled.ul`
     height: 6px;
     border-radius: 50%;
     background: var(--live);
-  }
-`
-
-const Metrics = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin: 0;
-
-  ${bp.md} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  > div {
-    padding: 32px 28px 30px 0;
-    display: grid;
-    gap: 10px;
-    align-content: start;
-  }
-  > div + div {
-    padding-left: 28px;
-    border-left: 1px solid var(--line);
-  }
-  ${bp.md} {
-    > div:nth-child(3) {
-      padding-left: 0;
-      border-left: 0;
-    }
-    > div:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--line);
-    }
-  }
-  dt {
-    order: 2;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-muted);
-  }
-  dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(40px, 4.4vw, 60px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  dd small {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--text-faint);
-    margin-left: 8px;
-    vertical-align: 0.9em;
-  }
-  ${bp.sm} {
-    > div,
-    > div + div {
-      padding: 24px 16px 24px 0;
-    }
-    > div:nth-child(even) {
-      padding-left: 16px;
-    }
-    dd small {
-      display: block;
-      margin: 10px 0 0;
-      vertical-align: baseline;
-    }
-  }
-`
-
-const Threads = styled.ol`
-  list-style: none;
-  counter-reset: t;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 56px);
-
-  ${bp.md} {
-    grid-template-columns: 1fr;
-  }
-
-  li {
-    counter-increment: t;
-    display: grid;
-    gap: 12px;
-    align-content: start;
-    padding-top: 22px;
-    border-top: 1px solid var(--line-strong);
-  }
-  li::before {
-    content: "0" counter(t);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent);
-  }
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 30px;
-    letter-spacing: -0.015em;
-  }
-  p {
-    color: var(--text-muted);
   }
 `
 
@@ -367,63 +287,126 @@ const Cta = styled.div`
   }
 `
 
-const PathGrid = styled.div`
+const Scroll = styled.a`
+  position: absolute;
+  z-index: 3;
+  left: max(var(--gutter), calc((100vw - var(--max)) / 2));
+  bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  animation: ${rise} 0.9s var(--ease) 1.1s both;
+
+  i {
+    position: relative;
+    width: 1px;
+    height: 34px;
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+  i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    animation: drop 2.2s var(--ease-in-out) infinite;
+  }
+  @keyframes drop {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  &:hover {
+    color: var(--text);
+  }
+  ${bp.md} {
+    display: none;
+  }
+`
+
+const Chapter = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+
+  b {
+    font-weight: 500;
+    color: var(--accent);
+  }
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+`
+
+const Roots = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(40px, 6vw, 64px);
 
   ${bp.md} {
     grid-template-columns: 1fr;
   }
 
-  h3 {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 20px;
-  }
-`
-
-const Degrees = styled.ol`
-  list-style: none;
-  border-top: 1px solid var(--line);
-
-  > li {
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    gap: 6px;
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-  }
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 26px;
-    letter-spacing: -0.01em;
-  }
-  time {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-muted);
+  h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    margin-top: 18px;
   }
   p {
     color: var(--text-muted);
-    font-size: 16px;
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.65;
   }
+  p + p {
+    margin-top: 14px;
+  }
+`
+
+const Block = styled.div`
+  margin-top: clamp(48px, 7vw, 88px);
 `
 
 const IndexPage = () => {
   const [lead, ...rest] = projects.featured
   const { safescout, publications } = research
+  const stats = [
+    {
+      value: publications.length,
+      unit: "papers",
+      label: "Peer-reviewed publications on deep learning for underwater object detection",
+    },
+    { value: 80, suffix: "%", unit: "First", label: "BEng Computer Science, First Class Honours, University of York" },
+    {
+      value: 4,
+      suffix: "+",
+      unit: "years",
+      label: "Building production software alongside my studies, from intern to senior engineer",
+    },
+    {
+      value: integrationCount,
+      unit: "integrations",
+      label: "External services integrated into production software at Dashing",
+    },
+  ]
 
   return (
     <>
@@ -432,17 +415,21 @@ const IndexPage = () => {
           <HeroCopy>
             <Eyebrow>{profile.eyebrow}</Eyebrow>
             <h1 id="hero-title">
-              <span>{profile.headline[0]}</span>
-              <em>{profile.headline[1]}</em>
+              <span>
+                <Words text={profile.headline[0]} delay={120} />
+              </span>
+              <em>
+                <Words text={profile.headline[1]} delay={120} offset={3} />
+              </em>
             </h1>
             <p className="intro">{profile.intro}</p>
             <div>
               <Actions>
                 <Button to="/research/">
-                  View research <Arrow size={14} />
+                  Read the research <Arrow size={14} />
                 </Button>
-                <Button to="#publications" variant="secondary">
-                  Publications <Arrow dir="down" size={14} />
+                <Button to="/log/" variant="secondary">
+                  Follow my progress <Arrow size={14} />
                 </Button>
               </Actions>
               <Now aria-label="Currently">
@@ -455,35 +442,66 @@ const IndexPage = () => {
         <Stage>
           <TerrainFigure label="An illustrative animation of a drone surveying a terrain map and choosing to inspect uncertain, high-risk areas first." />
         </Stage>
+        <Scroll href="#research" aria-label="Scroll to research">
+          <i aria-hidden="true" /> Scroll
+        </Scroll>
       </Hero>
 
       <Container>
-        <Metrics data-reveal>
-          {profile.metrics.map(m => (
-            <div key={m.label}>
-              <dt>{m.label}</dt>
-              <dd>
-                {m.value}
-                <small>{m.unit}</small>
-              </dd>
-            </div>
-          ))}
-        </Metrics>
+        <Stats stats={stats} />
       </Container>
 
       <Section id="research">
         <Container>
+          <Chapter>
+            <b>01</b> Research
+          </Chapter>
           <Spotlight>
-            <SectionHeading eyebrow="Research · SafeScout" title="Teaching autonomous systems when to look again">
-              My PhD asks how a drone surveying a landslide can tell when it is unsure, judge what a miss would cost,
-              and spend its limited flight time where it matters most.
+            <SectionHeading
+              eyebrow={`${safescout.name} · ${safescout.status}`}
+              title="Teaching a drone to know when it does not know"
+            >
+              {safescout.title}. My PhD asks how a drone surveying a landslide can tell when its own perception is
+              unreliable, and what it should do next.
             </SectionHeading>
             <blockquote data-reveal>
               {safescout.question}
-              <footer>Research question · {safescout.status}</footer>
+              <footer>The aim, in one question</footer>
             </blockquote>
           </Spotlight>
-          <InspectionLoop steps={safescout.loop} />
+          <Equation equation={safescout.equation} />
+          <Block>
+            <Questions questions={safescout.questions} full={false} />
+          </Block>
+          <Block>
+            <SafeScoutFigure
+              caption={
+                <>
+                  <b>How SafeScout works.</b> The drone visits sites within its flight budget. At each one it estimates
+                  the hazard and how sure it is, runtime monitors check it is still within safe limits, and a decision
+                  follows. Values are illustrative, not results.
+                </>
+              }
+            />
+          </Block>
+          <SectionFoot>
+            <TextLink to="/research/">The full research plan</TextLink>
+          </SectionFoot>
+        </Container>
+      </Section>
+
+      <Section id="progress">
+        <Container>
+          <Chapter>
+            <b>02</b> Progress
+          </Chapter>
+          <SectionHeading eyebrow="Research log" title="Follow my progress">
+            {log.intro}
+          </SectionHeading>
+          <LogList entries={log.entries.slice(0, 3)} compact />
+          <SectionFoot>
+            <TextLink to="/log/">Open the research log</TextLink>
+          </SectionFoot>
 
           <SubHead id="publications">Peer-reviewed publications</SubHead>
           <PubGrid>
@@ -491,70 +509,43 @@ const IndexPage = () => {
               <PublicationCard key={p.doi} pub={p} showSummary={false} index={i} />
             ))}
           </PubGrid>
-          <SectionFoot>
-            <TextLink to="/research/">Research in detail</TextLink>
-          </SectionFoot>
         </Container>
       </Section>
 
-      <Section>
+      <Section id="roots">
         <Container>
-          <SectionHeading eyebrow="Path" title="Academia and industry, side by side" />
-          <PathGrid>
+          <Chapter>
+            <b>03</b> Professional roots
+          </Chapter>
+          <Roots>
             <div data-reveal>
-              <h3>Education</h3>
-              <Degrees>
-                {profile.education.map(e => (
-                  <li key={e.award}>
-                    <div className="row">
-                      <h4>{e.award}</h4>
-                      <time>{e.period}</time>
-                    </div>
-                    <p>{e.details[0]}</p>
-                  </li>
-                ))}
-              </Degrees>
+              <Eyebrow>
+                {experience.company} · {experience.period}
+              </Eyebrow>
+              <h2>Four roles, one company, since I was an intern.</h2>
             </div>
             <div data-reveal style={{ "--i": 1 }}>
-              <h3>Industry</h3>
-              <Degrees>
-                {experience.roles.map(r => (
-                  <li key={r.title}>
-                    <div className="row">
-                      <h4>{r.title}</h4>
-                      <time>{r.period}</time>
-                    </div>
-                    <p>{experience.company}</p>
-                  </li>
-                ))}
-              </Degrees>
+              {experience.roots.map(p => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
-          </PathGrid>
+          </Roots>
+          <Ladder />
+          <Block>
+            <SubHead style={{ marginTop: 0 }}>{integrationCount} integrations and counting</SubHead>
+            <IntegrationsTicker />
+          </Block>
           <SectionFoot>
-            <TextLink to="/experience/">Experience and education</TextLink>
+            <TextLink to="/experience/">The Dashing story, and every integration</TextLink>
           </SectionFoot>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <SectionHeading
-            eyebrow="How it fits together"
-            title="Three threads, one question: does it work when it matters?"
-          />
-          <Threads>
-            {profile.themes.map((t, i) => (
-              <li key={t.title} data-reveal style={{ "--i": i }}>
-                <h3>{t.title}</h3>
-                <p>{t.body}</p>
-              </li>
-            ))}
-          </Threads>
         </Container>
       </Section>
 
       <Section id="work">
         <Container>
+          <Chapter>
+            <b>04</b> Engineering
+          </Chapter>
           <SectionHeading eyebrow="Selected engineering" title="Systems built for real operations">
             Alongside research, I design and build software for the electronic components distribution industry. Client
             details stay private, so each case study focuses on the problem, the architecture and the decisions.
@@ -574,7 +565,7 @@ const IndexPage = () => {
       <Section>
         <Container>
           <AboutGrid>
-            <div className="photo" data-reveal>
+            <div className="photo" data-reveal="scale">
               <StaticImage
                 src="../images/profile/Hari_Bhandari.png"
                 alt="Hari Bhandari standing by a waterfall"
@@ -590,7 +581,7 @@ const IndexPage = () => {
             </div>
             <div className="copy" data-reveal style={{ "--i": 1 }}>
               <Eyebrow>A little about me</Eyebrow>
-              <h2>From Nepal to York, by way of a lot of software.</h2>
+              <h2>From Baglung to York, by way of a lot of software.</h2>
               <p>{profile.motivation}</p>
               <div>
                 <TextLink to="/about/">More about me</TextLink>

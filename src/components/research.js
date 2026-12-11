@@ -347,3 +347,234 @@ export const Note = styled.aside`
     margin-top: 1px;
   }
 `
+
+/* ---------- Risk equation ---------- */
+
+const EquationWrap = styled.div`
+  display: grid;
+  gap: 20px;
+
+  .eq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.12em 0.32em;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 6.2vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .eq span {
+    display: inline-block;
+  }
+  .eq .op {
+    color: var(--text-faint);
+    font-style: normal;
+  }
+  .eq .term {
+    font-style: italic;
+    position: relative;
+  }
+  .eq .term::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.02em;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s var(--ease) calc(0.5s + var(--i, 0) * 0.18s);
+  }
+  &.is-visible .eq .term::after,
+  html:not(.js-reveal) & .eq .term::after {
+    transform: scaleX(1);
+  }
+  p {
+    max-width: 58ch;
+    color: var(--text-muted);
+    font-size: clamp(17px, 1.5vw, 19px);
+  }
+`
+
+export const Equation = ({ equation }) => (
+  <EquationWrap data-reveal>
+    <div className="eq" role="math" aria-label={`${equation.left} equals ${equation.terms.join(" times ")}`}>
+      <span aria-hidden="true">{equation.left}</span>
+      <span className="op" aria-hidden="true">
+        =
+      </span>
+      {equation.terms.map((t, i) => (
+        <React.Fragment key={t}>
+          {i > 0 && (
+            <span className="op" aria-hidden="true">
+              ×
+            </span>
+          )}
+          <span className="term" style={{ "--i": i }} aria-hidden="true">
+            {t}
+          </span>
+        </React.Fragment>
+      ))}
+    </div>
+    <p>{equation.caption}</p>
+  </EquationWrap>
+)
+
+/* ---------- Research questions ---------- */
+
+const QGrid = styled.ol`
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  ${bp.md} {
+    grid-template-columns: 1fr;
+  }
+`
+
+const QCard = styled.article`
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(24px, 2.6vw, 32px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 0.6s var(--ease),
+    border-color 0.4s var(--ease);
+
+  &:hover {
+    border-color: var(--line-strong);
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform-origin: left;
+    transform: scaleX(0.18);
+    transition: transform 0.7s var(--ease);
+  }
+  &:hover::before {
+    transform: scaleX(1);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  &:hover::after {
+    opacity: 0.55;
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+  }
+  .id {
+    color: var(--accent);
+    font-size: 13px;
+  }
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+  }
+  .state::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-faint);
+  }
+  .state[data-state="now"] {
+    color: var(--accent);
+  }
+  .state[data-state="now"]::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(25px, 2.4vw, 30px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .short {
+    color: var(--text);
+    font-size: 17px;
+  }
+  .body {
+    color: var(--text-muted);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  ul {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+`
+
+const QuestionCard = ({ q, index, full }) => {
+  const tilt = useTilt(1.5)
+  return (
+    <li data-reveal style={{ "--i": index }}>
+      <QCard ref={tilt}>
+        <div className="head">
+          <span className="id">{q.id}</span>
+          <span className="state" data-state={q.state}>
+            {q.state === "now" ? "Current focus" : "Planned"}
+          </span>
+        </div>
+        <h3>{q.title}</h3>
+        <p className="short">{q.short}</p>
+        {full && <p className="body">{q.body}</p>}
+        <Tags>
+          {q.themes.map(t => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </Tags>
+      </QCard>
+    </li>
+  )
+}
+
+export const Questions = ({ questions, full = true }) => (
+  <QGrid aria-label="Research questions">
+    {questions.map((q, i) => (
+      <QuestionCard key={q.id} q={q} index={i} full={full} />
+    ))}
+  </QGrid>
+)
+
+/* ---------- Log entries ---------- */
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+export const formatLogDate = e => {
+  if (e.display) return e.display
+  const [y, m, d] = e.date.split("-").map(Number)
+  return `${d} ${months[m - 1]} ${y}`
+}

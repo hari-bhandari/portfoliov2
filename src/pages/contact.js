@@ -2,6 +2,7 @@ import React from "react"
 import styled from "styled-components"
 import profile from "../content/profile.json"
 import Seo from "../components/Seo"
+import { Words } from "../components/motion"
 import ContactForm from "../components/ContactForm"
 import { Arrow, Container, Eyebrow, Lede, PageHero, Section, bp } from "../components/ui"
 
@@ -56,7 +57,9 @@ const ContactPage = () => (
     <PageHero>
       <Container>
         <Eyebrow>Contact</Eyebrow>
-        <h1>Let's talk</h1>
+        <h1>
+          <Words text="Let's talk" />
+        </h1>
         <Lede>
           Whether it's engineering, research collaboration or something else entirely, I'm happy to hear from you.
           LinkedIn or the form below both reach me directly.

@@ -5,26 +5,9 @@ import experience from "../content/experience.json"
 import profile from "../content/profile.json"
 import projects from "../content/projects.json"
 import Seo from "../components/Seo"
-import Roles from "../components/Roles"
-import { Container, Eyebrow, Lede, PageHero, Section, SectionHeading, TextLink, bp } from "../components/ui"
-
-const Grid = styled.ul`
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 40px;
-  border-top: 1px solid var(--line);
-
-  ${bp.sm} {
-    grid-template-columns: 1fr;
-  }
-
-  li {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 17px;
-  }
-`
+import { CommitChart, IntegrationsHub, Journey, Stats, integrationCount } from "../components/dashing"
+import { Words } from "../components/motion"
+import { Container, Eyebrow, Lede, PageHero, Section, SectionHeading, Tag, Tags, TextLink, bp } from "../components/ui"
 
 const WorkList = styled.ul`
   list-style: none;
@@ -123,54 +106,135 @@ const Education = styled.ol`
   }
 `
 
+const Hero = styled(PageHero)`
+  border-bottom: 0;
+  padding-bottom: clamp(32px, 5vw, 56px);
+
+  h1 {
+    max-width: 15ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--text-muted);
+  }
+`
+
+const Awards = styled.ul`
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  border-top: 1px solid var(--line);
+
+  ${bp.md} {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 4px;
+  }
+  h3 {
+    font-size: 17px;
+  }
+  p {
+    font-size: 15.5px;
+    color: var(--text-muted);
+  }
+`
+
+const Practice = styled.ul`
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  ${bp.md} {
+    grid-template-columns: 1fr;
+  }
+
+  > li {
+    padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  p {
+    font-size: 15.5px;
+    color: var(--text-muted);
+  }
+`
+
 const ExperiencePage = () => (
   <>
-    <PageHero>
+    <Hero>
       <Container>
-        <Eyebrow>Experience</Eyebrow>
-        <h1>Experience and education</h1>
-        <Lede>
-          Doctoral research at the University of York since 2026, and software engineering at {experience.company} since
-          2022.
-        </Lede>
+        <Eyebrow>Experience · {experience.company}</Eyebrow>
+        <h1>
+          <Words text="Where I learned to build things that" /> <em>have to work.</em>
+        </h1>
+        <Lede>{experience.lede}</Lede>
       </Container>
-    </PageHero>
+    </Hero>
 
-    <Section id="education">
+    <Container>
+      <Stats stats={experience.stats.map(s => (s.value === "integrations" ? { ...s, value: integrationCount } : s))} />
+    </Container>
+
+    <Section id="journey">
       <Container>
-        <SectionHeading eyebrow="Education" title="University of York" />
-        <Education>
-          {profile.education.map((e, i) => (
-            <li key={e.award} data-reveal style={{ "--i": i }}>
-              <span className="period">{e.period}</span>
-              <h3>{e.award}</h3>
-              <span className="inst">{e.institution}</span>
-              <ul>
-                {e.details.map(d => (
-                  <li key={d}>{d}</li>
+        <SectionHeading eyebrow="Professional roots" title="Intern to senior engineer, in one place">
+          {experience.summary} I joined as an intern in 2022 and have grown with the product ever since. This is what I
+          shipped at each step.
+        </SectionHeading>
+        <Journey />
+      </Container>
+    </Section>
+
+    <Section id="integrations">
+      <Container>
+        <SectionHeading eyebrow="Integrations" title={`${integrationCount} systems, one platform`}>
+          {experience.integrationsIntro}
+        </SectionHeading>
+        <IntegrationsHub />
+      </Container>
+    </Section>
+
+    <Section id="github">
+      <Container>
+        <SectionHeading eyebrow="GitHub history" title={experience.github.title} />
+        <CommitChart />
+      </Container>
+    </Section>
+
+    <Section>
+      <Container>
+        <SectionHeading eyebrow="How I work" title="What the role involves" />
+        <Practice>
+          {experience.practice.map((p, i) => (
+            <li key={p.title} data-reveal style={{ "--i": i }}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+              <Tags>
+                {p.tags.map(t => (
+                  <Tag key={t}>{t}</Tag>
                 ))}
-              </ul>
+              </Tags>
             </li>
           ))}
-        </Education>
-      </Container>
-    </Section>
-
-    <Section>
-      <Container>
-        <SectionHeading eyebrow="Industry" title="Roles" />
-        <Roles />
-      </Container>
-    </Section>
-
-    <Section>
-      <Container>
-        <SectionHeading eyebrow="What the work involves" title="Responsibilities" />
-        <Grid data-reveal>
-          {experience.responsibilities.map(r => (
-            <li key={r}>{r}</li>
-          ))}
-        </Grid>
+        </Practice>
       </Container>
     </Section>
 
@@ -193,6 +257,37 @@ const ExperiencePage = () => (
         </div>
       </Container>
     </Section>
+
+    <Section id="education">
+      <Container>
+        <SectionHeading eyebrow="Education" title="University of York" />
+        <Education>
+          {profile.education.map((e, i) => (
+            <li key={e.award} data-reveal style={{ "--i": i }}>
+              <span className="period">{e.period}</span>
+              <h3>{e.award}</h3>
+              <span className="inst">{e.institution}</span>
+              <ul>
+                {e.details.map(d => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </Education>
+        <div style={{ marginTop: 56 }}>
+          <SectionHeading eyebrow="Recognition" title="Awards and scholarships" />
+          <Awards data-reveal>
+            {experience.awards.map(a => (
+              <li key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </li>
+            ))}
+          </Awards>
+        </div>
+      </Container>
+    </Section>
   </>
 )
 
@@ -201,7 +296,7 @@ export default ExperiencePage
 export const Head = () => (
   <Seo
     title="Experience"
-    description="Roles at Dashing Distribution Software since 2022, and education at the University of York: BEng Computer Science (First Class Honours) and a PhD in Safe AI."
+    description="From intern to senior software engineer at Dashing Distribution Software since 2022: roles, what shipped, and the integrations behind the platform. Plus education at the University of York."
     pathname="/experience/"
   />
 )

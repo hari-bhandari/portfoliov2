@@ -1,0 +1,138 @@
+{
+  "note": "Counted from the Dashing codebases in December 2026: external services where I wrote most of the integration. Vendor names only.",
+  "categories": [
+    {
+      "name": "Payments and commerce",
+      "short": "Payments",
+      "about": "Taking money, keeping subscriptions in step and connecting the shop.",
+      "items": [
+        {
+          "name": "Stripe",
+          "use": "Subscriptions, licence orders, checkout, billing portal and webhooks"
+        },
+        {
+          "name": "WooCommerce",
+          "use": "Shop orders and stock through REST and webhooks"
+        }
+      ]
+    },
+    {
+      "name": "Accounting and e-invoicing",
+      "short": "Accounting",
+      "about": "Invoices, purchase orders and payments that land correctly in the books.",
+      "items": [
+        {
+          "name": "Xero",
+          "use": "OAuth connection with invoice, purchase order and payment sync"
+        },
+        {
+          "name": "QuickBooks Online",
+          "use": "OAuth, invoice and payment sync, and webhooks"
+        },
+        {
+          "name": "FatturaPA",
+          "use": "XML e-invoices for the Italian exchange system"
+        }
+      ]
+    },
+    {
+      "name": "Shipping and addresses",
+      "short": "Shipping",
+      "about": "Getting parts out of the door, to an address that exists.",
+      "items": [
+        {
+          "name": "EasyPost",
+          "use": "Carrier accounts, rates, labels and tracking"
+        },
+        {
+          "name": "Google Address Validation",
+          "use": "Checking and correcting company addresses"
+        }
+      ]
+    },
+    {
+      "name": "Market data",
+      "short": "Market data",
+      "about": "Prices, availability and exchange rates from outside the business.",
+      "items": [
+        {
+          "name": "OEM Secrets",
+          "use": "Franchise pricing and availability for each part number"
+        },
+        {
+          "name": "DigiKey",
+          "use": "Rate-limited parts lookup"
+        },
+        {
+          "name": "Fixer",
+          "use": "Currency rates for multi-currency quoting"
+        }
+      ]
+    },
+    {
+      "name": "Mail and identity",
+      "short": "Mail",
+      "about": "Mailboxes and sign-in, per employee.",
+      "items": [
+        {
+          "name": "Microsoft 365 and Graph",
+          "use": "Per-employee OAuth2, token refresh and mailbox access"
+        },
+        {
+          "name": "SMTP email",
+          "use": "Transactional and templated email"
+        }
+      ]
+    },
+    {
+      "name": "AI and speech",
+      "short": "AI",
+      "about": "Models put to work on real tasks, behind interfaces that can be swapped.",
+      "items": [
+        {
+          "name": "OpenAI",
+          "use": "In-app copilot, email and RFQ parsing, tariff codes"
+        },
+        {
+          "name": "Clay",
+          "use": "Prospecting through a hand-written MCP client"
+        },
+        {
+          "name": "Deepgram",
+          "use": "Speech-to-text transcription"
+        }
+      ]
+    },
+    {
+      "name": "Cloud and operations",
+      "short": "Cloud",
+      "about": "Storage, queues, releases and knowing when something breaks.",
+      "items": [
+        {
+          "name": "AWS S3",
+          "use": "Uploads, reports and build deployment"
+        },
+        {
+          "name": "AWS SQS",
+          "use": "Message queue between the ERP and the excess stock system"
+        },
+        {
+          "name": "GitHub Releases",
+          "use": "In-app versioning and release downloads"
+        },
+        {
+          "name": "Cloudinary",
+          "use": "Image hosting"
+        },
+        {
+          "name": "SFTP",
+          "use": "File delivery to partner systems"
+        },
+        {
+          "name": "Sentry",
+          "use": "Error tracking"
+        }
+      ]
+    }
+  ]
+}

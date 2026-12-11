@@ -2,6 +2,7 @@ import React from "react"
 import styled from "styled-components"
 import projects from "../content/projects.json"
 import Seo from "../components/Seo"
+import { Words } from "../components/motion"
 import ProjectCard from "../components/ProjectCard"
 import { Arrow, Container, Eyebrow, Lede, PageHero, Section, SectionHeading, Tag, Tags, bp } from "../components/ui"
 
@@ -85,7 +86,9 @@ const ProjectsPage = () => (
     <PageHero>
       <Container>
         <Eyebrow>Work</Eyebrow>
-        <h1>Projects and case studies</h1>
+        <h1>
+          <Words text="Projects and case studies" />
+        </h1>
         <Lede>
           Most of my work is commercial software for the electronic components distribution industry, built at Dashing
           Distribution Software. The case studies cover the problem, the architecture and the decisions behind each one.

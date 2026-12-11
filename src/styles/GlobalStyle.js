@@ -34,6 +34,10 @@ const GlobalStyle = createGlobalStyle`
     --live: #7fc8a0;
     --building: #e7c26a;
     --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+    --signal: #8fb8e8;
+    --signal-soft: rgba(143, 184, 232, 0.12);
+    --warn: #e7c26a;
+    --glow: rgba(238, 138, 79, 0.2);
   }
 
   :root[data-theme="light"] {
@@ -53,11 +57,16 @@ const GlobalStyle = createGlobalStyle`
     --live: #2f7d55;
     --building: #8a6512;
     --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px -36px rgba(40, 30, 20, 0.28);
+    --signal: #2c5f97;
+    --signal-soft: rgba(44, 95, 151, 0.1);
+    --warn: #8a6512;
+    --glow: rgba(184, 71, 28, 0.14);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
 
   html {
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: calc(var(--nav-h) + 24px);
@@ -109,6 +118,8 @@ const GlobalStyle = createGlobalStyle`
 
   img, svg, canvas { display: block; max-width: 100%; }
 
+  button { font: inherit; }
+
   ::selection { background: var(--accent); color: var(--bg); }
 
   :focus-visible {
@@ -127,18 +138,40 @@ const GlobalStyle = createGlobalStyle`
     border: 0;
   }
 
-  /* Scroll reveal: content is visible by default and only hidden once JS has confirmed it can animate it. */
+  /* Scroll reveal: content is visible by default and only hidden once JS has confirmed it can animate it.
+     Offsets stay small so a reveal reads as a fade, never a slide. */
   .js-reveal [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 14px, 0);
     transition:
-      opacity 0.6s var(--ease) calc(var(--i, 0) * 60ms),
-      transform 0.6s var(--ease) calc(var(--i, 0) * 60ms);
+      opacity 0.7s var(--ease) calc(var(--i, 0) * 70ms),
+      transform 0.7s var(--ease) calc(var(--i, 0) * 70ms),
+      clip-path 0.9s var(--ease) calc(var(--i, 0) * 70ms),
+      filter 0.7s var(--ease) calc(var(--i, 0) * 70ms);
   }
+  .js-reveal [data-reveal="fade"] { transform: none; }
+  .js-reveal [data-reveal="scale"] { transform: scale(0.965); }
+  .js-reveal [data-reveal="left"] { transform: translate3d(-18px, 0, 0); }
+  .js-reveal [data-reveal="right"] { transform: translate3d(18px, 0, 0); }
+  .js-reveal [data-reveal="blur"] { transform: none; filter: blur(10px); }
+  .js-reveal [data-reveal="wipe"] { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); }
   .js-reveal [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+    filter: none;
+    clip-path: inset(0 0 0 0);
   }
+
+  /* Each route fades up once; exits are instant so navigation never feels held back. */
+  @keyframes page-in {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  main[data-route] { animation: page-in 0.55s var(--ease) both; }
+
+  /* Cross-fade between themes where the browser supports view transitions. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.45s; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -147,7 +180,8 @@ const GlobalStyle = createGlobalStyle`
       transition-duration: 0.01ms !important;
       transition-delay: 0ms !important;
     }
-    .js-reveal [data-reveal] { opacity: 1; transform: none; }
+    .js-reveal [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; }
+    main[data-route] { animation: none; }
   }
 `
 

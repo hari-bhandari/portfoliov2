@@ -1,0 +1,90 @@
+{
+  "intro": "A running record of the PhD: what I read, built, tested and got wrong. Entries are short, dated and honest. If there are no results yet, it says so.",
+  "updated": "2026-12-11",
+  "tags": ["Framing", "Data", "Engineering", "Writing", "Publication"],
+  "entries": [
+    {
+      "date": "2026-12-11",
+      "tag": "Writing",
+      "rq": ["RQ1", "RQ2", "RQ3"],
+      "title": "Project outline and three research questions",
+      "body": "Wrote the two-page project outline for the SAINTS cohort. SafeScout is now framed as assured, uncertainty-aware UAV inspection: a per-patch runtime monitor under cross-region shift (RQ1), re-inspection prioritised by uncertainty and consequence (RQ2), and when a second drone counts as independent evidence (RQ3).",
+      "points": [
+        "Risk framed as P(miss) × consequence for sites the detector marks clear",
+        "Landslide4Sense chosen for RQ1, re-split with the Nepal area held out",
+        "Simulation-first plan: ROS 2, PX4 and Gazebo with Nepal terrain from open elevation data"
+      ],
+      "links": [
+        {
+          "label": "Read the research plan",
+          "to": "/research/"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "tag": "Engineering",
+      "rq": ["RQ1"],
+      "title": "Zero-shot baseline pipeline, ready but not yet run",
+      "body": "Wrote the evaluation pipeline for a zero-shot segmentation baseline (SAM 3.1 with the SegEarth-OV3 method) and tested the plumbing end to end on CPU with random weights. Real numbers need the GPU run with the real checkpoint, which has not happened yet, so there is nothing to report.",
+      "points": [
+        "Planned comparison: zero-shot, frozen DINOv3 with a trained decoder, fine-tuned DINOv3 and a SegFormer baseline",
+        "Metrics defined up front: landslide IoU, hazard recall, false alarms and held-out-region performance"
+      ],
+      "links": []
+    },
+    {
+      "date": "2026-10-10",
+      "tag": "Data",
+      "rq": ["RQ1"],
+      "title": "Auditing CAS Landslide and building a leakage-safe split",
+      "body": "Before training anything, I audited the CAS Landslide dataset: 20,865 tiles of 512 × 512 pixels across 16 subsets. Neighbouring tiles overlap by 256 pixels, so a random split would leak test pixels into training. I rebuilt the tile layout from pixel hashes and made a region-held-out split with one region, Mengdong, kept entirely for testing.",
+      "points": [
+        "453 connected tile groups recovered, with no layout conflicts",
+        "Split: 15,365 train, 3,193 validation and 1,155 test tiles, with 1,152 buffer tiles dropped",
+        "Limitation found: every tile contains a landslide, so false alarms over clean ground cannot be measured on this dataset"
+      ],
+      "links": []
+    },
+    {
+      "date": "2026-09-01",
+      "display": "September 2026",
+      "tag": "Framing",
+      "rq": [],
+      "title": "PhD begins at York",
+      "body": "Started the PhD in the UKRI SAINTS Centre for Doctoral Training in Safe AI at the University of York, supervised by Professor Ibrahim Habli and Dr Colin Paterson. First job: turn a motivation (landslides in Nepal) into questions that can be answered.",
+      "points": [],
+      "links": []
+    },
+    {
+      "date": "2026-01-01",
+      "display": "2026",
+      "tag": "Publication",
+      "rq": [],
+      "title": "Survey published in Robot Learning",
+      "body": "Deep Learning for Underwater Object Detection: A Comprehensive Survey of Models, Datasets, and Challenges, with Dr Pengcheng Liu. The undergraduate work that led to the PhD.",
+      "points": [],
+      "links": [
+        {
+          "label": "DOI 10.55092/rl20260020",
+          "href": "https://doi.org/10.55092/rl20260020"
+        }
+      ]
+    },
+    {
+      "date": "2025-01-01",
+      "display": "2025",
+      "tag": "Publication",
+      "rq": [],
+      "title": "First paper, at ICAC 2025",
+      "body": "Deep Learning for Underwater Object Detection: From CNNs to Transformer-Based Real-Time Solutions, presented at the 30th International Conference on Automation and Computing and published by IEEE.",
+      "points": [],
+      "links": [
+        {
+          "label": "DOI 10.1109/ICAC65379.2025.11196382",
+          "href": "https://doi.org/10.1109/ICAC65379.2025.11196382"
+        }
+      ]
+    }
+  ]
+}

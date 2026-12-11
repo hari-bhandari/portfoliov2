@@ -7,6 +7,7 @@ import { bp } from "./ui"
 
 export const navLinks = [
   { label: "Research", to: "/research/" },
+  { label: "Log", to: "/log/" },
   { label: "Work", to: "/projects/" },
   { label: "Experience", to: "/experience/" },
   { label: "About", to: "/about/" },
@@ -99,8 +100,8 @@ const Actions = styled.div`
 
 const MenuButton = styled.button`
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: transparent;
@@ -180,15 +181,30 @@ const Sheet = styled.div`
     list-style: none;
     display: grid;
   }
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
   a {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-display);
-    font-size: 34px;
+    font-size: clamp(28px, 8vw, 34px);
     color: var(--text);
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+  &[data-open="true"] a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease) calc(60ms + var(--n) * 45ms),
+      transform 0.5s var(--ease) calc(60ms + var(--n) * 45ms);
   }
   a[aria-current="page"] {
     color: var(--accent);
@@ -285,7 +301,7 @@ const Nav = ({ pathname }) => {
         <ul>
           {navLinks.map((link, i) => (
             <li key={link.to}>
-              <Link to={link.to} partiallyActive tabIndex={open ? 0 : -1}>
+              <Link to={link.to} partiallyActive tabIndex={open ? 0 : -1} style={{ "--n": i }}>
                 {link.label}
                 <small>0{i + 1}</small>
               </Link>

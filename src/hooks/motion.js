@@ -95,3 +95,81 @@ export const useTilt = (max = 4) => {
   }, [max])
   return ref
 }
+
+/**
+ * True once the element has entered the viewport. Stays true (one-shot) unless `once` is false.
+ */
+export const useInView = ({ once = true, rootMargin = "0px 0px -10% 0px", threshold = 0.15 } = {}) => {
+  const ref = useRef(null)
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    if (!("IntersectionObserver" in window)) {
+      setInView(true)
+      return undefined
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          if (once) io.disconnect()
+        } else if (!once) {
+          setInView(false)
+        }
+      },
+      { rootMargin, threshold },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [once, rootMargin, threshold])
+  return [ref, inView]
+}
+
+/**
+ * Writes how far an element has travelled through the viewport (0 to 1) into a CSS variable,
+ * so a line or fill can follow the scroll without any React re-renders.
+ * `start` and `end` are viewport fractions: progress is 0 when the element's top reaches
+ * `start` of the viewport height and 1 when its bottom reaches `end`.
+ */
+export const useScrollProgress = ({ name = "--p", start = 0.8, end = 0.45 } = {}) => {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    if (prefersReducedMotion()) {
+      el.style.setProperty(name, "1")
+      return undefined
+    }
+    let frame = 0
+    let active = false
+    const update = () => {
+      frame = 0
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const from = vh * start
+      const to = vh * end
+      const total = rect.height + (from - to)
+      const p = Math.min(1, Math.max(0, (from - rect.top) / total))
+      el.style.setProperty(name, p.toFixed(4))
+    }
+    const onScroll = () => {
+      if (active && !frame) frame = requestAnimationFrame(update)
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting
+      if (active) onScroll()
+    })
+    io.observe(el)
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      io.disconnect()
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [name, start, end])
+  return ref
+}

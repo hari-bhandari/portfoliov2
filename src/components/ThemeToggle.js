@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 
 const Toggle = styled.button`
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -38,7 +38,13 @@ const ThemeToggle = () => {
 
   const next = theme === "light" ? "dark" : "light"
   const toggle = () => {
-    document.documentElement.dataset.theme = next
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+    }
+    // Cross-fade the whole page where view transitions exist; otherwise switch straight away.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (document.startViewTransition && !reduced) document.startViewTransition(apply)
+    else apply()
     try {
       localStorage.setItem("theme", next)
     } catch (e) {

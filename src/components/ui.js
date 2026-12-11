@@ -119,7 +119,7 @@ const secondary = css`
   }
 `
 
-const isExternal = to => /^(https?:|mailto:)/.test(to) || /\.pdf$/.test(to)
+const isExternal = to => /^(https?:|mailto:)/.test(to) || /\.(pdf|xml)$/.test(to)
 
 const StyledInternal = styled(Link)`
   ${p => (p.$variant === "secondary" ? secondary : primary)}

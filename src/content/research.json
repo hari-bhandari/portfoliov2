@@ -2,53 +2,182 @@
   "safescout": {
     "name": "SafeScout",
     "status": "Early-stage PhD research",
-    "title": "Risk-Limiting Active Perception for Autonomous UAV Landslide Assessment Under Distribution Shift",
-    "question": "How can an autonomous UAV use calibrated uncertainty and hazard consequence to decide where to inspect next, reducing critical misses under a limited flight-time budget?",
-    "problem": [
-      "Disaster monitoring needs more than detecting objects or hazards.",
-      "An autonomous drone has to recognise when its predictions are uncertain, judge whether an uncertain area might be dangerous, and decide whether looking again is worth the time and energy it has left."
+    "title": "Assured Uncertainty-Aware UAV Inspection for Post-Disaster Hazard Assessment",
+    "tagline": "A drone that knows when it does not know, and what to do about it.",
+    "question": "How can an autonomous UAV recognise when its own hazard perception is unreliable, and use that knowledge to decide where to look again, when to call in more drones, and when to stop?",
+    "equation": {
+      "left": "Risk",
+      "terms": ["P(miss)", "consequence"],
+      "caption": "Risk is the product of likelihood and impact. For a site the detector marks clear, the expected cost of a miss depends on the probability that a hazard is actually present and the consequence of overlooking it."
+    },
+    "aim": [
+      "SafeScout will test whether that probability is well calibrated, particularly in unfamiliar terrain.",
+      "I will develop and evaluate an uncertainty-aware autonomous UAV inspection approach that prioritises re-inspection where the expected cost of a miss is highest. During flight, runtime monitors check whether perception and operating conditions remain within the limits covered by the safety case. Additional drones are deployed where the first drone's evidence cannot be trusted."
     ],
-    "honesty": "SafeScout began in September 2026. There are no results, flight deployments or SafeScout publications yet. What follows is the research question and the planned approach.",
-    "loop": [
-      { "title": "Perceive", "body": "Detect hazards from aerial imagery." },
-      { "title": "Estimate uncertainty", "body": "Calibrated confidence, including under distribution shift." },
-      { "title": "Weigh consequence", "body": "How costly would a miss be here?" },
-      { "title": "Choose next view", "body": "Spend limited flight time where it reduces risk most." }
-    ],
-    "roadmap": [
+    "honesty": "SafeScout is at an early stage. There are no results, flight deployments or SafeScout publications yet. This page sets out the research questions and the planned approach, and the research log records what has actually been done.",
+    "questions": [
       {
-        "phase": "Framing",
-        "body": "Define the problem, the hazards that matter and how to measure critical misses.",
+        "id": "RQ1",
+        "title": "Cross-region transfer",
+        "short": "Can the system tell when it is out of its depth?",
+        "body": "When a terrain-hazard detector trained on satellite imagery from Japan, India and Taiwan is applied to a held-out Nepal area, how reliably does a per-patch runtime monitor flag unreliable predictions, and how much warning does it give before critical missed hazards along simulated flight lines?",
+        "themes": ["Calibration", "Distribution shift", "Runtime monitoring"],
         "state": "now"
       },
       {
-        "phase": "Perception baselines",
-        "body": "Compare pretrained and fine-tuned CNN, transformer and hybrid detectors.",
+        "id": "RQ2",
+        "title": "Consequence-aware re-inspection",
+        "short": "Where is a second look worth the battery?",
+        "body": "How can re-inspection be prioritised by both uncertainty and hazard consequence to reduce critical missed hazards, relative to coverage-based planning under the same flight budget?",
+        "themes": ["Informative path planning", "Risk", "Flight budget"],
         "state": "planned"
       },
       {
-        "phase": "Shift and calibration",
-        "body": "Test across geographically distinct datasets and calibrate confidence.",
-        "state": "planned"
-      },
-      {
-        "phase": "Risk-aware inspection",
-        "body": "Build an inspection policy that weighs uncertainty against consequence.",
-        "state": "planned"
-      },
-      {
-        "phase": "Simulated missions",
-        "body": "Compare against random, coverage-based and uncertainty-only baselines under fixed flight budgets.",
+        "id": "RQ3",
+        "title": "Assured second looks",
+        "short": "When does a second drone count as independent evidence?",
+        "body": "When runtime monitors flag a drone's evidence at a site as untrustworthy, which additional looks from other drones (differing in viewpoint, sensor or model) are independent enough to clear the site, and how can that decision be justified in the mission safety case?",
+        "themes": ["Error correlation", "Multi-UAV", "Safety case"],
         "state": "planned"
       }
     ],
-    "metrics": [
-      "Precision, recall, F1 and IoU",
-      "Critical hazard false-negative rate",
-      "Expected calibration error",
-      "Risk-coverage performance",
-      "Mission efficiency under an inspection budget",
-      "Domain generalisation"
+    "topic": "Safe autonomous drone inspection after landslides and floods, combining uncertainty-aware vision, inspection planning and runtime safety assurance. Landslides are the primary evaluation case, with flooding as a potential transfer case.",
+    "rationale": [
+      "I grew up in Baglung, Nepal, where monsoon landslides cut off roads and villages. Drones can reach ground that responders cannot, but their perception is least reliable in unfamiliar terrain, poor light and wind.",
+      "The real danger is a confident miss: a slope marked safe that is not. This project brings perception, planning and assurance together.",
+      "A second drone is not automatically independent evidence. Separately trained perception models can make correlated errors, even when their architectures differ (Gottschalk, Rottmann and Saltagic, 2022). SafeScout will test when changing the viewpoint, sensor or model on a second drone reduces correlated misses."
+    ],
+    "approachIntro": "I will begin by reviewing uncertainty estimation, risk-aware planning and runtime assurance to identify the gaps. The work is then simulation-first, using ROS 2, PX4 and Gazebo with Nepal terrain from open elevation data, in four steps.",
+    "steps": [
+      {
+        "n": "1",
+        "rq": "RQ1",
+        "title": "Calibrated detection",
+        "body": "Calibrated hazard detection with a per-patch check for unfamiliar data. The detector's uncertainty map then becomes the prior that decides which cells the drone inspects first."
+      },
+      {
+        "n": "2",
+        "rq": "RQ2",
+        "title": "Risk-aware planning",
+        "body": "A planner that uses calibration to turn uncertainty into an estimate of P(miss), and revisits the cells with the highest P(miss) × consequence within the battery budget, building on informative path planning (Popović et al., 2020)."
+      },
+      {
+        "n": "3",
+        "rq": "Safety case",
+        "title": "Runtime monitors",
+        "body": "Monitors that check perception, visibility, wind and battery during flight against the limits covered by the safety case."
+      },
+      {
+        "n": "4",
+        "rq": "RQ3",
+        "title": "Assured hand-off",
+        "body": "Offline tests of which viewpoint, sensor and model pairings give the least-correlated errors on real imagery. The best pairing then drives a mission manager that hands the site to a second drone, or holds or returns, when a limit is broken, and tells the operator why."
+      }
+    ],
+    "figureCaption": "Figure 1. How SafeScout works. Mission plan: the drone visits sites in order within its flight budget. Inspection review: at each site the AI estimates the hazard and how sure it is (step 1). Where uncertainty × possible harm is high, the site is re-imaged from a new viewpoint (step 2, RQ2) or handed to a second drone (step 4, RQ3); otherwise it is completed or referred to an operator. Runtime assurance: perception confidence and operating conditions (visibility, wind, battery) are monitored throughout (step 3).",
+    "dataIntro": "Satellite and drone images do different jobs. The satellite model scans the whole region and marks which areas the drone should check first; the drone then looks at those areas up close, at much higher detail and from different angles.",
+    "evaluation": [
+      {
+        "rq": "RQ1",
+        "title": "Held-out Nepal",
+        "body": "The hazard detector is trained on Landslide4Sense (Ghorbanzadeh et al., 2022): 10 m Sentinel-2 and elevation patches from four landslide areas, re-split so that the Nepal area is held out as unfamiliar terrain. Its landslides were triggered by the 2015 Gorkha earthquake, a further shift from the monsoon failures that motivate the project. The monitor is evaluated per patch, on patch sequences ordered along simulated flight lines, and perception and calibration are evaluated on real imagery. The same checking method is then applied to drone images, where the change from satellite to drone view is itself a test of reliability."
+      },
+      {
+        "rq": "RQ2",
+        "title": "Consequence layer",
+        "body": "Consequence comes from OpenStreetMap roads and buildings and WorldPop population. Simulation is used only for planning and hand-off logic."
+      },
+      {
+        "rq": "RQ3",
+        "title": "Error correlation",
+        "body": "Error correlation between viewpoint, sensor and model pairings is measured offline on real multi-view and multi-sensor imagery. Such landslide data is scarce, so a suitable dataset will be identified or collected in year 1."
+      }
+    ],
+    "measures": [
+      {
+        "title": "Critical missed hazards",
+        "body": "The main measure: the rate of missed hazards within a set distance (for example 100 m) of roads, buildings or people, at a fixed flight budget."
+      },
+      {
+        "title": "Baselines",
+        "body": "Compared with lawnmower coverage planning and with uncertainty-only planning that ignores consequence."
+      },
+      {
+        "title": "Shared misses",
+        "body": "A second measure: how often two drones miss the same hazard."
+      }
+    ],
+    "contribution": [
+      "SafeScout will test how an autonomous system can use perception uncertainty to decide when to re-inspect a site or seek help.",
+      "Methods such as AMLAS (Hawkins et al., 2021) assure machine learning components against an operating domain defined in advance. SafeScout asks what the system should do when it detects it has left that domain. Its safety case covers the AI's own decisions, not just flight control.",
+      "Although the case study uses UAVs, the methods could also support other autonomous systems that act on uncertain perception."
+    ],
+    "multidisciplinary": {
+      "body": "The project joins robotics and machine learning with safety assurance. Operator explanations will be studied directly; community consent and CAA rules will inform the requirements rather than being separate research questions. The results are aimed at humanitarian teams, technology-assurance practitioners and regulators as well as researchers.",
+      "strands": [
+        {
+          "title": "Explainability",
+          "body": "What the operator is told, and why."
+        },
+        {
+          "title": "Human-machine teaming",
+          "body": "When the system holds, returns or hands over."
+        },
+        {
+          "title": "Community consent",
+          "body": "Flights over affected villages."
+        },
+        {
+          "title": "Regulation",
+          "body": "How the UK CAA treats autonomous flight beyond visual line of sight."
+        }
+      ]
+    },
+    "roadmap": [
+      {
+        "phase": "Framing and review",
+        "body": "Define the problem and the research questions; review uncertainty estimation, risk-aware planning and runtime assurance to identify the gaps.",
+        "state": "now"
+      },
+      {
+        "phase": "Calibrated detection (RQ1)",
+        "body": "Train on Landslide4Sense with Nepal held out; calibrate confidence and build the per-patch runtime monitor.",
+        "state": "planned"
+      },
+      {
+        "phase": "Risk-aware planning (RQ2)",
+        "body": "A planner that revisits the cells with the highest P(miss) × consequence, compared with lawnmower and uncertainty-only baselines.",
+        "state": "planned"
+      },
+      {
+        "phase": "Runtime monitors and safety case",
+        "body": "Monitors for perception, visibility, wind and battery, tied to the limits the safety case covers.",
+        "state": "planned"
+      },
+      {
+        "phase": "Assured second looks (RQ3)",
+        "body": "Measure error correlation between viewpoint, sensor and model pairings; build the mission manager that hands off, holds or returns.",
+        "state": "planned"
+      }
+    ],
+    "references": [
+      {
+        "text": "Ghorbanzadeh, O., Xu, Y., Ghamisi, P., Kopp, M. and Kreil, D. (2022) 'Landslide4Sense: reference benchmark data and deep learning models for landslide detection', IEEE Transactions on Geoscience and Remote Sensing, 60.",
+        "doi": "10.1109/TGRS.2022.3215209"
+      },
+      {
+        "text": "Gottschalk, H., Rottmann, M. and Saltagic, M. (2022) 'Does redundancy in AI perception systems help to test for super-human automated driving performance?', in Fingscheidt, T., Gottschalk, H. and Houben, S. (eds) Deep Neural Networks and Data for Automated Driving. Cham: Springer, pp. 81 to 106.",
+        "doi": "10.1007/978-3-031-01233-4_2"
+      },
+      {
+        "text": "Hawkins, R., Paterson, C., Picardi, C., Jia, Y., Calinescu, R. and Habli, I. (2021) Guidance on the Assurance of Machine Learning in Autonomous Systems (AMLAS). York: Assuring Autonomy International Programme, University of York.",
+        "url": "https://arxiv.org/abs/2102.01564",
+        "label": "arXiv:2102.01564"
+      },
+      {
+        "text": "Popović, M., Vidal-Calleja, T., Hitz, G., Chung, J.J., Sa, I., Siegwart, R. and Nieto, J. (2020) 'An informative path planning framework for UAV-based terrain monitoring', Autonomous Robots, 44, pp. 889 to 911.",
+        "doi": "10.1007/s10514-020-09903-2"
+      }
     ],
     "supervisors": "Professor Ibrahim Habli and Dr Colin Paterson",
     "programme": "UKRI Centre for Doctoral Training in Safe AI (SAINTS), University of York"
@@ -81,10 +210,11 @@
     "AI safety",
     "Predictive uncertainty and calibration",
     "Distribution shift",
-    "Active perception",
+    "Runtime monitoring",
+    "Risk-aware planning",
     "Autonomous UAVs",
     "Computer vision",
     "Safety assurance",
-    "Robotics"
+    "Multi-robot systems"
   ]
 }

@@ -3,10 +3,23 @@
   "period": "2022 to present",
   "summary": "Enterprise platforms and integrations for the electronic components distribution industry.",
   "roles": [
-    { "title": "Senior Software Engineer", "period": "July 2026 to present", "current": true },
-    { "title": "Project Lead and Software Architect", "period": "June 2023 to June 2026" },
-    { "title": "Software Engineer, part-time", "period": "August 2022 to May 2023" },
-    { "title": "Software Engineering Intern", "period": "June 2022 to August 2022" }
+    {
+      "title": "Senior Software Engineer",
+      "period": "July 2026 to present",
+      "current": true
+    },
+    {
+      "title": "Project Lead and Software Architect",
+      "period": "June 2023 to June 2026"
+    },
+    {
+      "title": "Software Engineer, part-time",
+      "period": "August 2022 to May 2023"
+    },
+    {
+      "title": "Software Engineering Intern",
+      "period": "June 2022 to August 2022"
+    }
   ],
   "responsibilities": [
     "Architecture and technical design",
@@ -19,5 +32,156 @@
     "Automation and applied AI",
     "Production troubleshooting",
     "Reusable application patterns"
-  ]
+  ],
+  "lede": "I have spent my whole professional life so far at one company, Dashing Distribution Software, growing from intern to senior engineer while studying at York. It is where I learned architecture, integrations and what production really asks of software.",
+  "roots": [
+    "Dashing builds the software that electronic component distributors run their businesses on. I joined as an intern in 2022, was made a developer within two months, and have led architecture on its newest platform.",
+    "Most of that work is connecting things: payments, accounting, carriers, mailboxes, pricing data and AI models, all behind one product that has to stay dependable. It adds up to more than 7,700 commits and 1,340 merged pull requests."
+  ],
+  "integrationsIntro": "A trading platform is only as useful as the systems it talks to. These are the external services where I wrote most of the integration, counted from the codebases and grouped by what they do. Vendor names only; customers stay private.",
+  "stats": [
+    {
+      "value": 7700,
+      "suffix": "+",
+      "unit": "commits",
+      "label": "On the main branches of Dashing's repositories since July 2022"
+    },
+    {
+      "value": 1340,
+      "suffix": "+",
+      "unit": "merged PRs",
+      "label": "Pull requests merged across the organisation"
+    },
+    {
+      "value": "integrations",
+      "unit": "integrations",
+      "label": "External services where I wrote most of the integration"
+    },
+    {
+      "value": 4,
+      "unit": "roles",
+      "label": "Intern, engineer, project lead and architect, senior engineer"
+    }
+  ],
+  "journey": [
+    {
+      "title": "Software Engineering Intern",
+      "period": "June 2022 to August 2022",
+      "short": "Jun 2022",
+      "note": "Promoted from intern to developer within two months.",
+      "shipped": [
+        "Licensing and version API, with Stripe subscriptions and webhooks",
+        "A licensing portal to manage licences across every customer company",
+        "A Next.js shop with Stripe checkout for buying additional licences",
+        "An automatic updater and its admin interface for the Delphi desktop application",
+        "A calendar app and API"
+      ]
+    },
+    {
+      "title": "Software Engineer, part-time",
+      "period": "August 2022 to May 2023",
+      "short": "Aug 2022",
+      "note": "Alongside the first two years of my degree.",
+      "shipped": [
+        "Led Excess Stock Management from concept to production",
+        "Spreadsheet import built for more than 100,000 rows at once",
+        "Bids, consignment, purchase orders and inspection workflows",
+        "OEM Secrets pricing and a WooCommerce shop integration",
+        "Calendar notifications inside the legacy Delphi ERP"
+      ]
+    },
+    {
+      "title": "Project Lead and Software Architect",
+      "period": "June 2023 to June 2026",
+      "short": "Jun 2023",
+      "note": "Began as my placement year and continued through my final year.",
+      "shipped": [
+        "Started ERP V2 in November 2023 and led its architecture and delivery",
+        "Accounting, shipping and mail integrations: QuickBooks Online, Xero, EasyPost and Microsoft 365",
+        "A message queue linking the ERP and the excess stock system",
+        "Inspections, real-time TV dashboards and multi-currency quoting",
+        "Ask Dashing and an in-app AI copilot; AI-assisted tariff codes and RFQ email parsing"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "period": "July 2026 to present",
+      "short": "Jul 2026",
+      "current": true,
+      "note": "Alongside my PhD at York.",
+      "shipped": [
+        "Architecture and technical direction for ERP V2",
+        "A CRM module with an AI prospecting assistant built on an MCP client",
+        "Italian e-invoicing through FatturaPA",
+        "A partner RFQ integration guide with an interactive API playground",
+        "Classifex, tariff classification with people in the loop"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "title": "Architecture",
+      "body": "Data models, module boundaries and the shared patterns that let a large system feel like one product.",
+      "tags": ["TypeScript", "SQL Server", "TypeORM", "Zod"]
+    },
+    {
+      "title": "Integration",
+      "body": "API design, OAuth, webhooks and the unglamorous work of making someone else's system behave predictably inside yours.",
+      "tags": ["REST", "OAuth2", "Webhooks", "Queues", "MCP"]
+    },
+    {
+      "title": "Applied AI",
+      "body": "Putting models to work where a wrong answer has a cost: grounded retrieval, confidence-led review and provenance.",
+      "tags": ["Retrieval", "Classification", "Human review"]
+    }
+  ],
+  "awards": [
+    {
+      "title": "York Award with Excellence",
+      "body": "University of York."
+    },
+    {
+      "title": "Cognizant Scholarship",
+      "body": "Awarded by Cognizant in recognition of academic achievement."
+    },
+    {
+      "title": "Enigma Scholarship",
+      "body": "Awarded by Dr Max Noble, CEO of VISFO, for outstanding performance in computer science."
+    },
+    {
+      "title": "Rapid promotion at Dashing",
+      "body": "From intern to developer within two months, taking on major responsibilities in the business."
+    }
+  ],
+  "github": {
+    "title": "Five years of commits",
+    "note": "Commits I authored on the default branches of Dashing's repositories, by year. Counted from git history on 11 December 2026; 2022 starts in July.",
+    "years": [
+      {
+        "year": "2022",
+        "commits": 280
+      },
+      {
+        "year": "2023",
+        "commits": 1086
+      },
+      {
+        "year": "2024",
+        "commits": 1773
+      },
+      {
+        "year": "2025",
+        "commits": 2100
+      },
+      {
+        "year": "2026",
+        "commits": 2514
+      }
+    ],
+    "facts": [
+      "Top contributor to ERP V2, with about 43% of the commits on its main branch",
+      "Sole or main author of the excess stock system, the licensing API, the shop and the updater",
+      "Set up most of the CI and release workflows for ERP V2"
+    ]
+  }
 }

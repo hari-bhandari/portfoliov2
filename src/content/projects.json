@@ -577,7 +577,7 @@
     {
       "name": "Shipping and business integrations",
       "summary": "Shipping account architecture and carrier workflows, customs and export documentation, payments, accounting, single sign-on and e-invoicing.",
-      "stack": ["EasyPost", "Stripe", "Xero", "Azure AD", "OAuth2"]
+      "stack": ["EasyPost", "Stripe", "Xero", "QuickBooks", "FatturaPA", "OAuth2"]
     }
   ],
   "archive": [

@@ -4,6 +4,7 @@ import { StaticImage } from "gatsby-plugin-image"
 import profile from "../content/profile.json"
 import skills from "../content/skills.json"
 import Seo, { personJsonLd } from "../components/Seo"
+import { Words } from "../components/motion"
 import { Container, Eyebrow, PageHero, Prose, Section, SectionHeading, Tag, Tags, TextLink, bp } from "../components/ui"
 
 const Intro = styled.div`
@@ -73,7 +74,9 @@ const AboutPage = () => (
     <PageHero>
       <Container>
         <Eyebrow>About</Eyebrow>
-        <h1>Researcher, engineer, builder</h1>
+        <h1>
+          <Words text="Researcher, engineer, builder" />
+        </h1>
       </Container>
     </PageHero>
 
