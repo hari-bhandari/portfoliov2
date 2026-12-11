@@ -128,8 +128,12 @@ const Opening = styled.div`
   gap: clamp(20px, 3vw, 32px);
 
   .lead,
-  .links {
+  .links,
+  h1 .role {
     animation: ${rise} 0.9s var(--ease) both;
+  }
+  h1 .role {
+    animation-delay: 0.25s;
   }
   .lead {
     animation-delay: 0.35s;
@@ -153,16 +157,28 @@ const Opening = styled.div`
   }
 
   h1 {
-    position: relative;
-    width: fit-content;
     font-size: clamp(54px, 10.5vw, 150px);
     font-weight: 650;
     line-height: 0.92;
     letter-spacing: -0.04em;
+  }
+  h1 .name {
+    position: relative;
+    display: block;
+    width: fit-content;
     padding-bottom: 0.08em;
   }
+  h1 .role {
+    display: block;
+    margin-top: clamp(14px, 1.6vw, 22px);
+    font-size: clamp(17px, 1.7vw, 22px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    color: var(--text-muted);
+  }
   /* One orange rule under the name, drawn once on load. */
-  h1::after {
+  h1 .name::after {
     content: "";
     position: absolute;
     left: 0.02em;
@@ -398,13 +414,19 @@ const List = styled.ol`
       grid-template-columns: 1fr;
     }
   }
-  a.item {
+  .item.linked {
+    position: relative;
     transition: padding-left 0.35s var(--ease);
   }
-  a.item:hover {
+  .item.linked h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .item.linked:hover {
     padding-left: 10px;
   }
-  a.item:hover h3 {
+  .item.linked:hover h3 {
     color: var(--accent-ink);
   }
   .key {
@@ -473,12 +495,15 @@ const IndexPage = () => {
         <Container>
           <Opening>
             <h1 id="hero-title">
-              <span className="w">
-                <span>Hari</span>
+              <span className="name">
+                <span className="w">
+                  <span>Hari</span>
+                </span>{" "}
+                <span className="w">
+                  <span>Bhandari</span>
+                </span>
               </span>{" "}
-              <span className="w">
-                <span>Bhandari</span>
-              </span>
+              <span className="role">AI safety researcher and software engineer</span>
             </h1>
             <p className="lead">
               I'm a PhD researcher in{" "}
@@ -624,12 +649,22 @@ const IndexPage = () => {
                       </p>
                     </div>
                     <span className="meta">
-                      <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">
-                        DOI<span className="visually-hidden"> for {p.title} (opens in a new tab)</span>
+                      <a
+                        href={`https://doi.org/${p.doi}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`DOI for ${p.title} (opens in a new tab)`}
+                      >
+                        DOI
                       </a>
                       {p.pdf && (
-                        <a href={p.pdf} target="_blank" rel="noopener noreferrer">
-                          PDF<span className="visually-hidden"> of {p.title} (opens in a new tab)</span>
+                        <a
+                          href={p.pdf}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`PDF of ${p.title} (opens in a new tab)`}
+                        >
+                          PDF
                         </a>
                       )}
                     </span>
@@ -652,14 +687,16 @@ const IndexPage = () => {
             <List data-reveal>
               {projects.featured.map(p => (
                 <li key={p.slug}>
-                  <Link className="item" to={`/projects/${p.slug}/`}>
+                  <div className="item linked">
                     <span className="key">{p.kicker}</span>
                     <div>
-                      <h3>{p.name}</h3>
+                      <h3>
+                        <Link to={`/projects/${p.slug}/`}>{p.name}</Link>
+                      </h3>
                       <p>{p.summary}</p>
                     </div>
                     <span className="meta">{p.status}</span>
-                  </Link>
+                  </div>
                 </li>
               ))}
             </List>
@@ -680,7 +717,7 @@ const IndexPage = () => {
                   layout="fullWidth"
                   aspectRatio={0.8}
                   transformOptions={{ cropFocus: "center" }}
-                  placeholder="blurred"
+                  placeholder="dominantColor"
                   formats={["auto", "webp", "avif"]}
                   breakpoints={[320, 480, 640]}
                   quality={78}
