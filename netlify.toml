@@ -1,0 +1,11 @@
+# Netlify build settings for haribhandari.me (Gatsby 5, static output).
+# Headers live in static/_headers and redirects in static/_redirects; Gatsby
+# copies both into public/ on build, so they are not repeated here.
+
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  # Matches .nvmrc (22) and package.json engines (>=20 <26).
+  NODE_VERSION = "22"

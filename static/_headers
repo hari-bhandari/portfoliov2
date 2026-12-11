@@ -1,0 +1,59 @@
+# Netlify response headers for haribhandari.me.
+#
+# Cache-Control is set only on specific paths, never on /*. Netlify applies
+# every rule that matches a URL, so a Cache-Control on /* would collide with
+# the longer ones below. Anything not listed here (HTML pages, sitemaps,
+# manifest, PDFs, /_gatsby/slices/*) keeps Netlify's default of
+# "public, max-age=0, must-revalidate", which is what Gatsby asks for on HTML.
+#
+# No Content-Security-Policy on purpose: the site uses inline scripts and
+# styles and posts the contact form to Formspree.
+
+# Baseline security headers, every response.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Gatsby page and app data: always revalidate (includes app-data.json).
+/page-data/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Content-hashed build output: cache for a year, never revalidate.
+# Every .js and .css file Gatsby writes to the site root has a hash in its
+# name. If a service worker (/sw.js) is ever added, it must NOT be immutable:
+# replace these two wildcard rules before shipping one.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Self-hosted fonts. The file names carry no hash, so they are not immutable:
+# a re-subset font could ship under the same name. One week fresh, then served
+# from cache while the browser refetches in the background.
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Images with stable names that may be replaced in place: one day.
+/og.png
+  Cache-Control: public, max-age=86400
+/hari-bhandari.jpg
+  Cache-Control: public, max-age=86400
+/favicon-32x32.png
+  Cache-Control: public, max-age=86400
+/icons/*
+  Cache-Control: public, max-age=86400
+
+# Plain-text guides for AI systems and crawlers. Indexable; no X-Robots-Tag.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+# Research log feed.
+/log.xml
+  Content-Type: application/rss+xml; charset=utf-8

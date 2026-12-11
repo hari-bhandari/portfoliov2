@@ -6,7 +6,7 @@ const NotFoundPage = () => (
   <PageHero style={{ minHeight: "80vh", borderBottom: 0 }}>
     <Container>
       <Eyebrow>404</Eyebrow>
-      <h1>This page is outside the survey area</h1>
+      <h1>Page not found</h1>
       <Lede>The page you were looking for doesn't exist, or it has moved.</Lede>
       <div style={{ marginTop: 32 }}>
         <Button to="/">
@@ -19,8 +19,4 @@ const NotFoundPage = () => (
 
 export default NotFoundPage
 
-export const Head = () => (
-  <Seo title="Page not found" pathname="/404/">
-    <meta name="robots" content="noindex" />
-  </Seo>
-)
+export const Head = () => <Seo title="Page not found" pathname="/404/" noindex />

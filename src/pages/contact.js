@@ -36,7 +36,7 @@ const Channels = styled.ul`
   strong {
     display: block;
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 28px;
     letter-spacing: -0.01em;
   }
@@ -56,13 +56,13 @@ const ContactPage = () => (
   <>
     <PageHero>
       <Container>
-        <Eyebrow>Contact</Eyebrow>
+        <Eyebrow>Contact Hari Bhandari</Eyebrow>
         <h1>
           <Words text="Let's talk" />
         </h1>
         <Lede>
-          Whether it's engineering, research collaboration or something else entirely, I'm happy to hear from you.
-          LinkedIn or the form below both reach me directly.
+          Whether it's engineering, research collaboration or something else entirely, I'm happy to hear from you. Email
+          is the quickest way to reach me, or use the form below.
         </Lede>
       </Container>
     </PageHero>
@@ -71,6 +71,15 @@ const ContactPage = () => (
       <Container>
         <Grid>
           <Channels data-reveal>
+            <li>
+              <a href={`mailto:${profile.links.email}`}>
+                <div>
+                  <strong>Email</strong>
+                  <span>{profile.links.email}</span>
+                </div>
+                <Arrow dir="upRight" size={18} />
+              </a>
+            </li>
             <li>
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
                 <div>
@@ -101,4 +110,11 @@ const ContactPage = () => (
 
 export default ContactPage
 
-export const Head = () => <Seo title="Contact" description="Get in touch with Hari Bhandari." pathname="/contact/" />
+export const Head = () => (
+  <Seo
+    title="Contact"
+    description="Contact Hari Bhandari by email at contact@haribhandari.me, on LinkedIn or GitHub, about research collaboration or software engineering."
+    pathname="/contact/"
+    type="ContactPage"
+  />
+)

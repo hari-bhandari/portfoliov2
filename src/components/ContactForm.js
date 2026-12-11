@@ -61,7 +61,7 @@ const Submit = styled.button`
   gap: 10px;
   height: 50px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   border: 1px solid var(--text);
   background: var(--text);
   color: var(--bg);

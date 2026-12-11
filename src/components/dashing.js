@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 import experience from "../content/experience.json"
 import integrations from "../content/integrations.json"
-import { bp } from "./ui"
+import { bp, cardSurface } from "./ui"
 import { CountUp, Marquee } from "./motion"
 import { useInView, useReducedMotion, useScrollProgress } from "../hooks/motion"
 
@@ -76,7 +76,7 @@ const JourneyList = styled.ol`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(26px, 2.8vw, 36px);
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -84,7 +84,7 @@ const JourneyList = styled.ol`
   .badge {
     justify-self: start;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: var(--pill);
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--accent-ink);
@@ -186,8 +186,14 @@ const LadderList = styled.ol`
   }
   li[data-current="true"]::before {
     border-color: var(--accent);
-    background: var(--accent);
+    background: var(--grad);
     box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+  li[data-current="true"] h3 {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   time {
     font-family: var(--font-mono);
@@ -196,7 +202,7 @@ const LadderList = styled.ol`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(21px, 2vw, 25px);
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -220,34 +226,39 @@ const StatGrid = styled.dl`
   margin: 0;
   display: grid;
   grid-template-columns: repeat(${p => p.$n}, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  margin-top: 28px;
 
   ${bp.md} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   > div {
-    padding: 30px 20px 28px 24px;
+    ${cardSurface};
+    overflow: hidden;
+    padding: clamp(18px, 2.2vw, 28px);
     display: grid;
-    gap: 10px;
+    gap: 14px;
     align-content: start;
-    border-left: 1px solid var(--line);
   }
-  > div:first-child {
-    padding-left: 0;
-    border-left: 0;
+  /* A soft ember in the corner of each tile. */
+  > div::after {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    opacity: 0.7;
+    transition: transform 0.8s var(--ease);
+    pointer-events: none;
   }
-  ${bp.md} {
-    > div {
-      padding: 22px 12px 22px 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: -1px;
-    }
-    > div:nth-child(odd) {
-      padding-left: 0;
-      border-left: 0;
-    }
+
+  > div:hover::after {
+    transform: scale(1.5);
   }
   dt {
     order: 2;
@@ -257,26 +268,33 @@ const StatGrid = styled.dl`
   }
   dd {
     margin: 0;
+    min-width: 0;
+    display: grid;
+    gap: 16px;
+    justify-items: start;
     font-family: var(--font-display);
-    font-size: clamp(38px, 4.4vw, 60px);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(42px, 4.6vw, 68px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
     white-space: nowrap;
   }
-  dd small {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--text-faint);
-    margin-left: 8px;
-    vertical-align: 0.9em;
+  dd > span:first-child {
+    color: var(--text);
   }
-  ${bp.sm} {
-    dd small {
-      display: block;
-      margin: 10px 0 0;
-      vertical-align: baseline;
-    }
+  dd small {
+    order: -1;
+    position: relative;
+    z-index: 1;
+    padding: 5px 9px;
+    border-radius: var(--pill);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    -webkit-text-fill-color: currentColor;
   }
 `
 
@@ -287,9 +305,11 @@ export const Stats = ({ stats }) => (
       <div key={s.label}>
         <dt>{s.label}</dt>
         <dd>
-          {s.prefix}
-          {typeof s.value === "number" ? <CountUp value={s.value} /> : s.value}
-          {s.suffix}
+          <span>
+            {s.prefix}
+            {typeof s.value === "number" ? <CountUp value={s.value} /> : s.value}
+            {s.suffix}
+          </span>
           <small>{s.unit}</small>
         </dd>
       </div>
@@ -469,7 +489,7 @@ const HubPanel = styled.div`
   .chips button {
     min-height: 40px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: var(--pill);
     border: 1px solid var(--line);
     background: transparent;
     color: var(--text-muted);
@@ -497,7 +517,7 @@ const HubPanel = styled.div`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(26px, 2.6vw, 34px);
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -641,12 +661,26 @@ const Chip = styled.span`
   gap: 10px;
   height: 44px;
   padding: 0 18px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--card), var(--surface);
   font-size: 15px;
   white-space: nowrap;
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
 
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--grad);
+  }
+  &:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
   small {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -676,120 +710,5 @@ export const IntegrationsTicker = () => {
         </Marquee>
       ))}
     </TickerWrap>
-  )
-}
-
-/* ---------- Commits by year ---------- */
-
-const ChartWrap = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 88px);
-  align-items: start;
-
-  ${bp.md} {
-    grid-template-columns: 1fr;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  caption {
-    text-align: left;
-    font-size: 14px;
-    color: var(--text-muted);
-    padding-bottom: 20px;
-    max-width: 60ch;
-  }
-  th,
-  td {
-    padding: 9px 0;
-    vertical-align: middle;
-  }
-  th {
-    width: 56px;
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--text-muted);
-  }
-  td.bar {
-    padding-right: 14px;
-  }
-  td.bar i {
-    display: block;
-    height: 22px;
-    border-radius: 0 4px 4px 0;
-    background: var(--accent);
-    width: calc(var(--v) * 100%);
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 1.1s var(--ease) calc(var(--i) * 90ms);
-  }
-  &[data-in="true"] td.bar i {
-    transform: scaleX(1);
-  }
-  td.n {
-    width: 64px;
-    text-align: right;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-  }
-  ul {
-    list-style: none;
-    display: grid;
-    border-top: 1px solid var(--line);
-  }
-  ul li {
-    position: relative;
-    padding: 16px 0 16px 26px;
-    border-bottom: 1px solid var(--line);
-    color: var(--text-muted);
-  }
-  ul li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 1.75em;
-    width: 12px;
-    height: 1px;
-    background: var(--accent);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    td.bar i {
-      transform: none;
-    }
-  }
-`
-
-export const CommitChart = () => {
-  const { years, note, facts } = experience.github
-  const max = Math.max(...years.map(y => y.commits))
-  const [ref, inView] = useInView({ threshold: 0.3 })
-  return (
-    <ChartWrap ref={ref} data-in={inView}>
-      <table>
-        <caption>{note}</caption>
-        <tbody>
-          {years.map((y, i) => (
-            <tr key={y.year}>
-              <th scope="row">{y.year}</th>
-              <td className="bar" aria-hidden="true">
-                <i style={{ "--v": y.commits / max, "--i": i }} />
-              </td>
-              <td className="n">{y.commits.toLocaleString("en-GB")}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <ul data-reveal>
-        {facts.map(f => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
-    </ChartWrap>
   )
 }

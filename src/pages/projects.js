@@ -162,10 +162,27 @@ const ProjectsPage = () => (
 
 export default ProjectsPage
 
+const caseStudies = [
+  {
+    "@type": "ItemList",
+    name: "Case studies by Hari Bhandari",
+    itemListElement: projects.featured.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      description: p.summary,
+      url: `https://haribhandari.me/projects/${p.slug}/`,
+    })),
+  },
+]
+
 export const Head = () => (
   <Seo
-    title="Projects"
+    title="Projects and case studies"
+    label="Projects"
     description="Case studies in enterprise architecture and applied AI, plus earlier personal projects, by Hari Bhandari."
     pathname="/projects/"
+    type="CollectionPage"
+    jsonLd={caseStudies}
   />
 )

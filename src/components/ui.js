@@ -16,31 +16,52 @@ export const Container = styled.div`
 `
 
 export const Section = styled.section`
-  padding: clamp(72px, 11vw, 140px) 0;
+  padding: clamp(64px, 9vw, 124px) 0;
   position: relative;
 
-  & + & {
-    border-top: 1px solid var(--line);
+  /* A hairline that fades out at both ends, instead of a hard rule across the page. */
+  & + &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(calc(100% - var(--gutter) * 2), var(--max));
+    height: 1px;
+    transform: translateX(-50%);
+    background: var(--line);
   }
 `
 
-export const Eyebrow = styled.div`
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* Shared card surface: a flat sheet with an ink outline. On hover the outline darkens and a
+   registration mark appears in the corner, like a crop mark on a proof. Uses ::before for the mark. */
+export const cardSurface = css`
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.3s var(--ease),
+    box-shadow 0.45s var(--ease);
 
-  &::before {
-    content: "";
-    width: 18px;
-    height: 1px;
-    background: var(--accent);
+  &:hover,
+  &:focus-within {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-lift);
   }
+`
+
+/* Small floating labels: a solid slip of paper with an ink edge. */
+export const glass = css`
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+`
+
+export const Eyebrow = styled.div`
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
 `
 
 export const Lede = styled.p`
@@ -57,15 +78,15 @@ const HeadingWrap = styled.header`
   max-width: 760px;
 
   h2 {
-    font-size: clamp(36px, 5vw, 60px);
+    font-size: clamp(30px, 3.6vw, 48px);
+    letter-spacing: -0.035em;
   }
 `
 
-export const SectionHeading = ({ eyebrow, title, children, as = "h2", id }) => {
+export const SectionHeading = ({ title, children, as = "h2", id }) => {
   const Tag = as
   return (
     <HeadingWrap data-reveal>
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Tag id={id}>{title}</Tag>
       {children && <Lede>{children}</Lede>}
     </HeadingWrap>
@@ -73,27 +94,29 @@ export const SectionHeading = ({ eyebrow, title, children, as = "h2", id }) => {
 }
 
 const buttonBase = css`
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 48px;
+  gap: 14px;
+  height: 52px;
   padding: 0 22px;
-  border-radius: 999px;
-  font-size: 15px;
+  border-radius: var(--pill);
+  font-size: 15.5px;
   font-weight: 500;
-  letter-spacing: -0.005em;
-  transition:
-    background-color 0.3s var(--ease),
-    color 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    transform 0.3s var(--ease);
   white-space: nowrap;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 
   svg {
     transition: transform 0.4s var(--ease);
   }
   &:hover svg {
-    transform: translateX(3px);
+    transform: translateX(4px);
+  }
+  &:active {
+    transform: translateY(1px);
   }
 `
 
@@ -105,7 +128,7 @@ const primary = css`
   &:hover {
     background: var(--accent);
     border-color: var(--accent);
-    color: var(--bg);
+    color: var(--on-accent);
   }
 `
 
@@ -113,9 +136,10 @@ const secondary = css`
   ${buttonBase};
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--text);
   &:hover {
-    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
   }
 `
 
@@ -223,10 +247,10 @@ export const Tag = styled.li`
   font-size: 12px;
   line-height: 1;
   padding: 7px 10px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   border: 1px solid var(--line);
   color: var(--text-muted);
-  background: var(--bg-soft);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
 `
 
 const StatusWrap = styled.span`
@@ -263,12 +287,29 @@ export const Prose = styled.div`
 `
 
 export const PageHero = styled.header`
+  position: relative;
   padding: calc(var(--nav-h) + clamp(56px, 10vw, 120px)) 0 clamp(48px, 7vw, 88px);
-  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(calc(100% - var(--gutter) * 2), var(--max));
+    height: 1px;
+    transform: translateX(-50%);
+    background: var(--line);
+  }
 
   h1 {
-    font-size: clamp(44px, 7vw, 88px);
+    font-size: clamp(40px, 6vw, 80px);
+    letter-spacing: -0.04em;
     margin: 20px 0 24px;
     max-width: 16ch;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--text-faint);
   }
 `

@@ -1,0 +1,4 @@
+# The apex domain is canonical. Send www to it, keeping the path. Forced (301!)
+# so the rule wins even where a file exists at the requested path.
+http://www.haribhandari.me/*   https://haribhandari.me/:splat  301!
+https://www.haribhandari.me/*  https://haribhandari.me/:splat  301!

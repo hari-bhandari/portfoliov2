@@ -3,7 +3,7 @@ import styled from "styled-components"
 import log from "../content/log.json"
 import research from "../content/research.json"
 import profile from "../content/profile.json"
-import Seo from "../components/Seo"
+import Seo, { personRef } from "../components/Seo"
 import LogList from "../components/LogList"
 import { formatLogDate } from "../components/research"
 import { Words } from "../components/motion"
@@ -95,7 +95,7 @@ const Tracker = styled.ol`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 26px;
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -141,7 +141,7 @@ const Filters = styled.div`
   button {
     min-height: 44px;
     padding: 0 18px;
-    border-radius: 999px;
+    border-radius: var(--pill);
     border: 1px solid var(--line);
     background: transparent;
     color: var(--text-muted);
@@ -271,12 +271,40 @@ const LogPage = () => {
 
 export default LogPage
 
+const site = "https://haribhandari.me"
+
+const blog = [
+  {
+    "@type": "Blog",
+    "@id": `${site}/log/#blog`,
+    url: `${site}/log/`,
+    name: "Hari Bhandari: research log",
+    description: log.intro,
+    inLanguage: "en-GB",
+    author: personRef,
+    publisher: personRef,
+    blogPost: log.entries.map(e => ({
+      "@type": "BlogPosting",
+      "@id": `${site}/log/#entry-${e.date}`,
+      headline: e.title,
+      articleBody: [e.body, ...e.points.map(p => `${p}.`)].join(" "),
+      datePublished: e.date,
+      dateModified: e.date,
+      articleSection: e.tag,
+      author: personRef,
+      url: `${site}/log/#entry-${e.date}`,
+      mainEntityOfPage: `${site}/log/#entry-${e.date}`,
+      image: `${site}/og.png`,
+    })),
+  },
+]
+
 export const Head = () => (
   <Seo
     title="Research log"
     description="Follow Hari Bhandari's PhD progress on SafeScout: dated, honest entries on what has been read, built and tested."
     pathname="/log/"
-  >
-    <link rel="alternate" type="application/rss+xml" title="Hari Bhandari · Research log" href="/log.xml" />
-  </Seo>
+    type="CollectionPage"
+    jsonLd={blog}
+  />
 )

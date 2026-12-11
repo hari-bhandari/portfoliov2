@@ -2,29 +2,16 @@ import React from "react"
 import styled from "styled-components"
 import { Link } from "gatsby"
 import Diagram from "./Diagram"
-import { Arrow, Status, bp } from "./ui"
+import { Arrow, Status, bp, cardSurface } from "./ui"
 import { useTilt } from "../hooks/motion"
 
 const Card = styled.article`
   --rx: 0deg;
   --ry: 0deg;
-  position: relative;
+  ${cardSurface};
   height: 100%;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  overflow: hidden;
   transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:
-    transform 0.6s var(--ease),
-    border-color 0.4s var(--ease);
   will-change: transform;
-
-  &:hover,
-  &:focus-within {
-    border-color: var(--line-strong);
-  }
 
   /* A soft light that follows the pointer, kept very faint. */
   &::after {
@@ -32,11 +19,8 @@ const Card = styled.article`
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(
-      500px circle at var(--mx, 50%) var(--my, 0%),
-      color-mix(in srgb, var(--text) 5%, transparent),
-      transparent 45%
-    );
+    border-radius: inherit;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 50%);
     opacity: 0;
     transition: opacity 0.5s var(--ease);
   }
@@ -60,7 +44,7 @@ const Body = styled.div`
 
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: ${p => (p.$wide ? "clamp(30px, 3.4vw, 42px)" : "clamp(26px, 2.6vw, 32px)")};
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -92,7 +76,11 @@ const More = styled.span`
   font-weight: 500;
   font-size: 15px;
   color: var(--text);
+  transition: color 0.3s var(--ease);
 
+  article:hover & {
+    color: var(--accent-ink);
+  }
   svg {
     transition: transform 0.4s var(--ease);
   }
@@ -109,14 +97,17 @@ const Stage = styled.div`
   padding: 28px;
   perspective: 1400px;
   background:
-    radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 18px 18px,
-    var(--bg-soft);
+    radial-gradient(ellipse 70% 80% at 60% 110%, var(--glow), transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--line-strong) 1px, transparent 0) 0 0 / 20px 20px,
+    color-mix(in srgb, var(--bg) 55%, transparent);
   border-${p => (p.$wide ? "left" : "top")}: 1px solid var(--line);
+  border-radius: ${p => (p.$wide ? "0 var(--radius) var(--radius) 0" : "0 0 var(--radius) var(--radius)")};
   overflow: hidden;
 
   ${bp.md} {
     border-left: 0;
     border-top: 1px solid var(--line);
+    border-radius: 0 0 var(--radius) var(--radius);
     min-height: 220px;
   }
 

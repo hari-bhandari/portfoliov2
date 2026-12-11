@@ -3,7 +3,7 @@ import styled from "styled-components"
 import { StaticImage } from "gatsby-plugin-image"
 import profile from "../content/profile.json"
 import skills from "../content/skills.json"
-import Seo, { personJsonLd } from "../components/Seo"
+import Seo from "../components/Seo"
 import { Words } from "../components/motion"
 import { Container, Eyebrow, PageHero, Prose, Section, SectionHeading, Tag, Tags, TextLink, bp } from "../components/ui"
 
@@ -30,17 +30,6 @@ const Intro = styled.div`
       max-width: 440px;
     }
   }
-`
-
-const Motivation = styled.blockquote`
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 38px);
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  max-width: 34ch;
-  padding-left: clamp(20px, 3vw, 32px);
-  border-left: 2px solid var(--accent);
 `
 
 const Tiers = styled.div`
@@ -73,7 +62,7 @@ const AboutPage = () => (
   <>
     <PageHero>
       <Container>
-        <Eyebrow>About</Eyebrow>
+        <Eyebrow>About Hari Bhandari</Eyebrow>
         <h1>
           <Words text="Researcher, engineer, builder" />
         </h1>
@@ -84,7 +73,8 @@ const AboutPage = () => (
       <Container>
         <Intro>
           <Prose data-reveal>
-            {profile.about.map(p => (
+            <p>{profile.intro}</p>
+            {profile.about.slice(1).map(p => (
               <p key={p}>{p}</p>
             ))}
           </Prose>
@@ -102,15 +92,6 @@ const AboutPage = () => (
             />
           </div>
         </Intro>
-      </Container>
-    </Section>
-
-    <Section>
-      <Container>
-        <Eyebrow>Why it matters to me</Eyebrow>
-        <div style={{ marginTop: 28 }} data-reveal>
-          <Motivation>{profile.motivation}</Motivation>
-        </div>
       </Container>
     </Section>
 
@@ -148,9 +129,10 @@ export default AboutPage
 
 export const Head = () => (
   <Seo
-    title="About"
-    description="About Hari Bhandari: software engineer and architect at Dashing Distribution Software, AI Safety PhD researcher at the University of York, originally from Nepal."
+    title="About Hari Bhandari, Safe AI researcher and software engineer"
+    label="About"
+    description="About Hari Bhandari: PhD researcher in Safe AI at the University of York and senior software engineer at Dashing Distribution Software."
     pathname="/about/"
-    jsonLd={personJsonLd}
+    type="AboutPage"
   />
 )

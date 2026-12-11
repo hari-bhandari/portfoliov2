@@ -12,8 +12,7 @@ const Bar = styled.div`
   pointer-events: none;
   transform-origin: 0 50%;
   transform: scaleX(var(--read, 0));
-  background: linear-gradient(90deg, var(--accent), var(--accent-ink));
-  opacity: 0.9;
+  background: var(--grad);
 `
 
 /** A hairline at the top of the viewport showing how far down the page the reader is. */
@@ -103,15 +102,12 @@ export const Words = ({ text, delay = 0, offset = 0 }) => {
   const words = text.split(" ")
   return (
     <>
-      <span className="visually-hidden">{text}</span>
-      <span aria-hidden="true">
-        {words.map((w, i) => (
-          <Word key={`${w}-${i}`} style={{ "--w": i + offset, "--d": `${delay}ms` }}>
-            {w}
-            {i < words.length - 1 ? " " : ""}
-          </Word>
-        ))}
-      </span>
+      {words.map((w, i) => (
+        <Word key={`${w}-${i}`} style={{ "--w": i + offset, "--d": `${delay}ms` }}>
+          {w}
+          {i < words.length - 1 ? " " : ""}
+        </Word>
+      ))}
     </>
   )
 }
@@ -185,3 +181,54 @@ export const Marquee = ({ children, speed = 48, reverse = false, paused = false,
     </MarqueeWrap>
   )
 }
+
+/* ---------- Keyword band ---------- */
+
+const BandWrap = styled.div`
+  .group {
+    gap: 0;
+    padding-right: 0;
+    align-items: center;
+  }
+  .kw {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6.4vw, 92px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .kw:nth-child(even) {
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-faint);
+  }
+  .kw svg {
+    flex: none;
+    width: 0.34em;
+    height: 0.34em;
+    margin: 0 0.42em;
+    color: var(--accent);
+  }
+`
+
+/** A large, slow band of words: decoration only, so it is hidden from assistive technology. */
+export const KeywordBand = ({ words, speed = 64 }) => (
+  <BandWrap aria-hidden="true">
+    <Marquee speed={speed}>
+      {words.map(w => (
+        <span className="kw" key={w}>
+          {w}
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 0c.9 6.6 4.5 10.2 12 12-7.500 1.800-11.100 5.400-12 12-.9-6.600-4.500-10.200-12-12C7.500 10.200 11.100 6.600 12 0z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+      ))}
+    </Marquee>
+  </BandWrap>
+)

@@ -7,6 +7,7 @@ import { bp } from "./ui"
 
 export const navLinks = [
   { label: "Research", to: "/research/" },
+  { label: "Playground", to: "/playground/" },
   { label: "Log", to: "/log/" },
   { label: "Work", to: "/projects/" },
   { label: "Experience", to: "/experience/" },
@@ -19,17 +20,16 @@ const Bar = styled.header`
   inset: 0 0 auto 0;
   z-index: 50;
   height: var(--nav-h);
-  transition:
-    background-color 0.4s var(--ease),
-    border-color 0.4s var(--ease),
-    backdrop-filter 0.4s var(--ease);
   border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
 
   &[data-scrolled="true"],
   &[data-open="true"] {
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: saturate(140%) blur(14px);
-    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
     border-bottom-color: var(--line);
   }
 `
@@ -55,39 +55,60 @@ const Brand = styled(Link)`
   color: var(--text);
 
   svg {
-    transition: transform 0.8s var(--ease);
+    flex: none;
+    transition: transform 0.6s var(--ease);
   }
   &:hover svg {
-    transform: rotate(-12deg);
+    transform: rotate(-90deg);
   }
 `
 
 const Links = styled.ul`
   list-style: none;
   display: flex;
-  align-items: center;
-  gap: 4px;
+  align-items: stretch;
+  height: 100%;
 
   ${bp.md} {
     display: none;
   }
 
+  li {
+    display: flex;
+  }
   a {
-    display: block;
-    padding: 8px 14px;
-    border-radius: 999px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
     font-size: 15px;
     color: var(--text-muted);
-    transition:
-      color 0.3s var(--ease),
-      background-color 0.3s var(--ease);
+    transition: color 0.25s var(--ease);
 
-    &:hover {
-      color: var(--text);
+    &::after {
+      content: "";
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
     }
+    &:hover,
     &[aria-current="page"] {
       color: var(--text);
-      background: var(--surface);
+    }
+    &:hover::before,
+    &[aria-current="page"]::before {
+      color: var(--accent-ink);
+    }
+    &:hover::after,
+    &[aria-current="page"]::after {
+      transform: scaleX(1);
     }
   }
 `
@@ -102,8 +123,8 @@ const MenuButton = styled.button`
   display: none;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -149,10 +170,10 @@ const MenuButton = styled.button`
 
 const Sheet = styled.div`
   position: fixed;
-  inset: var(--nav-h) 0 0 0;
+  inset: 0;
   z-index: 49;
   background: var(--bg);
-  padding: 32px var(--gutter);
+  padding: calc(var(--nav-h) + 28px) var(--gutter) 32px;
   display: none;
 
   ${bp.md} {
@@ -222,7 +243,7 @@ const SkipLink = styled.a`
   left: 12px;
   z-index: 100;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: var(--text);
   color: var(--bg);
   font-weight: 500;
@@ -270,7 +291,7 @@ const Nav = ({ pathname }) => {
       <Bar data-scrolled={scrolled} data-open={open}>
         <Inner aria-label="Main">
           <Brand to="/" aria-label="Hari Bhandari, home">
-            <LogoMark size={26} />
+            <LogoMark size={30} />
             <span>Hari Bhandari</span>
           </Brand>
           <Links>

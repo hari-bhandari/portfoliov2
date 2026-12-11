@@ -1,6 +1,6 @@
 import React from "react"
 import styled from "styled-components"
-import { Arrow, Tag, Tags, bp } from "./ui"
+import { Arrow, Tag, Tags, bp, cardSurface } from "./ui"
 import { useTilt } from "../hooks/motion"
 
 /* ---------- Publications ---------- */
@@ -8,27 +8,36 @@ import { useTilt } from "../hooks/motion"
 const PubCard = styled.article`
   --rx: 0deg;
   --ry: 0deg;
-  position: relative;
+  ${cardSurface};
   height: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
   transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:
-    transform 0.6s var(--ease),
-    border-color 0.4s var(--ease);
 
-  &:hover {
-    border-color: var(--line-strong);
+  /* A light that follows the pointer. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  &:hover::after {
+    opacity: 0.6;
+  }
+  > * {
+    position: relative;
+    z-index: 1;
   }
 
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(22px, 2.2vw, 27px);
     line-height: 1.2;
     letter-spacing: -0.015em;
@@ -80,8 +89,14 @@ const Venue = styled.div`
   letter-spacing: 0.04em;
   color: var(--text-faint);
 
+  align-items: center;
+
   span:first-child {
-    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: var(--pill);
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
 `
 
@@ -360,7 +375,8 @@ const EquationWrap = styled.div`
     align-items: baseline;
     gap: 0.12em 0.32em;
     font-family: var(--font-display);
-    font-size: clamp(34px, 6.2vw, 84px);
+    font-size: clamp(26px, 3.6vw, 46px);
+    font-weight: 500;
     line-height: 1.05;
     letter-spacing: -0.03em;
   }
@@ -381,8 +397,8 @@ const EquationWrap = styled.div`
     left: 0;
     right: 0;
     bottom: 0.02em;
-    height: 2px;
-    background: var(--accent);
+    height: 3px;
+    background: var(--grad);
     transform-origin: left;
     transform: scaleX(0);
     transition: transform 0.9s var(--ease) calc(0.5s + var(--i, 0) * 0.18s);
@@ -438,41 +454,47 @@ const QGrid = styled.ol`
 const QCard = styled.article`
   --rx: 0deg;
   --ry: 0deg;
-  position: relative;
+  ${cardSurface};
   height: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: clamp(24px, 2.6vw, 32px);
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  overflow: hidden;
   transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:
-    transform 0.6s var(--ease),
-    border-color 0.4s var(--ease);
 
-  &:hover {
-    border-color: var(--line-strong);
+  > * {
+    position: relative;
+    z-index: 1;
   }
-  &::before {
-    content: "";
+  /* The question number, oversized and faint, behind the card. */
+  .ghost {
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-    transform-origin: left;
-    transform: scaleX(0.18);
-    transition: transform 0.7s var(--ease);
+    z-index: 0;
+    right: 14px;
+    bottom: -0.2em;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 150px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    display: none;
+    opacity: 0.55;
+    pointer-events: none;
+    transition:
+      transform 0.8s var(--ease),
+      opacity 0.5s var(--ease);
   }
-  &:hover::before {
-    transform: scaleX(1);
+  &:hover .ghost {
+    transform: translate3d(-6px, -6px, 0);
+    opacity: 0.9;
   }
   &::after {
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 55%);
     opacity: 0;
@@ -493,8 +515,11 @@ const QCard = styled.article`
     color: var(--text-faint);
   }
   .id {
-    color: var(--accent);
-    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: var(--pill);
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
   .state {
     display: inline-flex;
@@ -518,7 +543,7 @@ const QCard = styled.article`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(25px, 2.4vw, 30px);
     line-height: 1.12;
     letter-spacing: -0.015em;
@@ -543,6 +568,9 @@ const QuestionCard = ({ q, index, full }) => {
   return (
     <li data-reveal style={{ "--i": index }}>
       <QCard ref={tilt}>
+        <span className="ghost" aria-hidden="true">
+          {index + 1}
+        </span>
         <div className="head">
           <span className="id">{q.id}</span>
           <span className="state" data-state={q.state}>
@@ -568,6 +596,86 @@ export const Questions = ({ questions, full = true }) => (
       <QuestionCard key={q.id} q={q} index={i} full={full} />
     ))}
   </QGrid>
+)
+
+/* ---------- Beyond drones ---------- */
+
+/* Where the same decision shows up outside drones. */
+const Beyond = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+
+  ${bp.md} {
+    grid-template-columns: 1fr;
+  }
+
+  .impact {
+    display: grid;
+    gap: 20px;
+  }
+  .impact p {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.2vw, 29px);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    color: var(--text);
+  }
+  .impact p + p {
+    color: var(--text-muted);
+  }
+  ol {
+    list-style: none;
+    counter-reset: field;
+    display: grid;
+    border-top: 1px solid var(--text);
+  }
+  li {
+    counter-increment: field;
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-strong);
+    transition: padding-left 0.4s var(--ease);
+  }
+  li:hover {
+    padding-left: 10px;
+  }
+  li::before {
+    content: "0" counter(field);
+    grid-row: span 2;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-ink);
+    padding-top: 4px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  li p {
+    color: var(--text-muted);
+    font-size: 15.5px;
+  }
+`
+
+export const BeyondDrones = ({ beyond }) => (
+  <Beyond>
+    <div className="impact" data-reveal>
+      {beyond.impact.map(p => (
+        <p key={p}>{p}</p>
+      ))}
+    </div>
+    <ol data-reveal style={{ "--i": 1 }}>
+      {beyond.fields.map(f => (
+        <li key={f.title}>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </li>
+      ))}
+    </ol>
+  </Beyond>
 )
 
 /* ---------- Log entries ---------- */

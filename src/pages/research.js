@@ -2,11 +2,11 @@ import React from "react"
 import styled from "styled-components"
 import research from "../content/research.json"
 import log from "../content/log.json"
-import Seo from "../components/Seo"
+import Seo, { personRef } from "../components/Seo"
 import TerrainFigure from "../components/scene/TerrainFigure"
 import SafeScoutFigure from "../components/SafeScoutFigure"
 import LogList from "../components/LogList"
-import { Equation, Note, PubGrid, PublicationCard, Questions, Roadmap } from "../components/research"
+import { Equation, Note, PubGrid, PublicationCard, Questions, Roadmap, BeyondDrones } from "../components/research"
 import { Words } from "../components/motion"
 import {
   Arrow,
@@ -123,7 +123,7 @@ const Pull = styled.blockquote`
   top: calc(var(--nav-h) + 40px);
 
   em {
-    font-style: italic;
+    font-style: normal;
     color: var(--accent-ink);
   }
   ${bp.md} {
@@ -175,7 +175,7 @@ const Steps = styled.ol`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 26px;
     letter-spacing: -0.015em;
     line-height: 1.15;
@@ -210,7 +210,7 @@ const Rows = styled.ul`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 26px;
     letter-spacing: -0.015em;
     line-height: 1.15;
@@ -249,7 +249,7 @@ const Measures = styled.ul`
     border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     background: linear-gradient(160deg, var(--accent-soft), transparent 60%), var(--surface);
   }
-  h4 {
+  h3 {
     font-size: 18px;
   }
   p {
@@ -275,7 +275,7 @@ const Strands = styled.ul`
     display: grid;
     gap: 4px;
   }
-  h4 {
+  h3 {
     font-size: 17px;
   }
   p {
@@ -379,6 +379,10 @@ const ResearchPage = () => {
               label="Illustrative animation: a drone surveys a terrain map and prioritises uncertain areas where a missed hazard would be most costly."
             />
           </SceneFrame>
+          <p style={{ marginTop: 14, fontSize: 13.5, color: "var(--text-faint)" }}>
+            The terrain is an illustrative animation, not data.{" "}
+            <TextLink to="/playground/">Try the idea in the playground</TextLink>
+          </p>
         </Container>
       </Hero>
 
@@ -417,7 +421,9 @@ const ResearchPage = () => {
               The real danger is a <em>confident miss</em>: a slope marked safe that is not.
             </Pull>
             <div>
-              <Label>Rationale</Label>
+              <Label as="h2" style={{ lineHeight: 1.3 }}>
+                Rationale
+              </Label>
               <Stack data-reveal style={{ "--i": 1 }}>
                 {s.rationale.map(p => (
                   <p key={p}>{p}</p>
@@ -465,7 +471,7 @@ const ResearchPage = () => {
           <Measures>
             {s.measures.map((m, i) => (
               <li key={m.title} data-reveal style={{ "--i": i }}>
-                <h4>{m.title}</h4>
+                <h3>{m.title}</h3>
                 <p>{m.body}</p>
               </li>
             ))}
@@ -492,13 +498,22 @@ const ResearchPage = () => {
               <Strands data-reveal>
                 {s.multidisciplinary.strands.map(x => (
                   <li key={x.title}>
-                    <h4>{x.title}</h4>
+                    <h3>{x.title}</h3>
                     <p>{x.body}</p>
                   </li>
                 ))}
               </Strands>
             </div>
           </Split>
+        </Container>
+      </Section>
+
+      <Section id="beyond">
+        <Container>
+          <SectionHeading eyebrow="Impact and reach" title={s.beyond.title}>
+            {s.beyond.intro}
+          </SectionHeading>
+          <BeyondDrones beyond={s.beyond} />
         </Container>
       </Section>
 
@@ -566,23 +581,43 @@ const ResearchPage = () => {
 
 export default ResearchPage
 
-const scholarly = {
-  "@context": "https://schema.org",
-  "@graph": research.publications.map(p => ({
+const site = "https://haribhandari.me"
+
+const scholarly = [
+  {
+    "@type": "ResearchProject",
+    "@id": `${site}/research/#safescout`,
+    name: `${research.safescout.name}: ${research.safescout.title}`,
+    alternateName: research.safescout.name,
+    url: `${site}/research/`,
+    description: `${research.safescout.topic} ${research.safescout.honesty}`,
+    founder: personRef,
+    member: personRef,
+    parentOrganization: { "@type": "CollegeOrUniversity", name: "University of York", url: "https://www.york.ac.uk/" },
+    keywords: "safe AI, uncertainty estimation, runtime monitoring, UAV inspection, landslide detection, assurance",
+  },
+  ...research.publications.map(p => ({
     "@type": "ScholarlyArticle",
+    "@id": `https://doi.org/${p.doi}`,
     headline: p.title,
-    author: p.authors.map(name => ({ "@type": "Person", name })),
+    name: p.title,
+    abstract: p.summary,
+    author: p.authors.map(a => (a === "Hari Bhandari" ? personRef : { "@type": "Person", name: a })),
     datePublished: p.year,
     isPartOf: { "@type": "Periodical", name: p.venue },
+    url: `https://doi.org/${p.doi}`,
     sameAs: `https://doi.org/${p.doi}`,
     identifier: { "@type": "PropertyValue", propertyID: "DOI", value: p.doi },
+    keywords: p.themes.join(", "),
+    inLanguage: "en",
   })),
-}
+]
 
 export const Head = () => (
   <Seo
-    title="Research"
-    description="SafeScout: PhD research on assured, uncertainty-aware UAV inspection for post-disaster hazard assessment, plus peer-reviewed publications on underwater object detection."
+    title="SafeScout: Safe AI research on uncertainty-aware drone inspection"
+    label="Research"
+    description="SafeScout: Hari Bhandari's PhD research on uncertainty-aware drone inspection after disasters, plus peer-reviewed papers on underwater object detection."
     pathname="/research/"
     jsonLd={scholarly}
   />

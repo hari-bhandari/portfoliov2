@@ -2,7 +2,7 @@ import React from "react"
 import styled from "styled-components"
 import { Link } from "gatsby"
 import projects from "../content/projects.json"
-import Seo from "../components/Seo"
+import Seo, { personRef } from "../components/Seo"
 import Diagram, { DiagramLegend } from "../components/Diagram"
 import { Arrow, Container, Lede, PageHero, Status, Tag, Tags, bp } from "../components/ui"
 import { Note } from "../components/research"
@@ -195,7 +195,7 @@ const Next = styled(Link)`
   }
   strong {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(36px, 5vw, 64px);
     letter-spacing: -0.03em;
     display: inline-flex;
@@ -343,7 +343,34 @@ export default CaseStudy
 
 export const Head = ({ pageContext }) => {
   const p = find(pageContext.slug)
+  const url = `https://haribhandari.me/projects/${p.slug}/`
+  const work = [
+    {
+      "@type": "CreativeWork",
+      "@id": `${url}#case-study`,
+      name: `${p.name}: case study`,
+      headline: p.name,
+      description: p.summary,
+      abstract: p.problem,
+      url,
+      genre: "Software engineering case study",
+      ...(p.stack.length ? { keywords: p.stack.join(", ") } : {}),
+      inLanguage: "en-GB",
+      author: personRef,
+      creator: personRef,
+      sourceOrganization: { "@type": "Organization", name: p.context },
+    },
+  ]
   return (
-    <Seo title={p.name} description={`${p.summary} Case study by Hari Bhandari.`} pathname={`/projects/${p.slug}/`} />
+    <Seo
+      title={`${p.name}: ${p.kicker} case study`}
+      description={`${p.summary} Case study by Hari Bhandari.`}
+      pathname={`/projects/${p.slug}/`}
+      breadcrumb={[
+        { label: "Projects", to: "/projects/" },
+        { label: p.name, to: `/projects/${p.slug}/` },
+      ]}
+      jsonLd={work}
+    />
   )
 }

@@ -5,9 +5,70 @@ import experience from "../content/experience.json"
 import profile from "../content/profile.json"
 import projects from "../content/projects.json"
 import Seo from "../components/Seo"
-import { CommitChart, IntegrationsHub, Journey, Stats, integrationCount } from "../components/dashing"
+import { IntegrationsHub, Journey, integrationCount } from "../components/dashing"
 import { Words } from "../components/motion"
-import { Container, Eyebrow, Lede, PageHero, Section, SectionHeading, Tag, Tags, TextLink, bp } from "../components/ui"
+import {
+  Container,
+  Eyebrow,
+  Lede,
+  PageHero,
+  Section,
+  SectionHeading,
+  Tag,
+  Tags,
+  TextLink,
+  bp,
+  cardSurface,
+} from "../components/ui"
+
+/* What came before the first role on the timeline. */
+const Before = styled.aside`
+  ${cardSurface};
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 16px 48px;
+  padding: clamp(24px, 3vw, 36px);
+  margin-bottom: clamp(40px, 6vw, 64px);
+
+  ${bp.md} {
+    grid-template-columns: 1fr;
+  }
+
+  .role {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  time {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 2.8vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: var(--pill);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+  }
+  .detail {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  p {
+    color: var(--text-muted);
+  }
+`
 
 const WorkList = styled.ul`
   list-style: none;
@@ -34,7 +95,7 @@ const WorkList = styled.ul`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 26px;
     letter-spacing: -0.01em;
     transition: color 0.3s var(--ease);
@@ -76,7 +137,7 @@ const Education = styled.ol`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 30px;
     letter-spacing: -0.015em;
   }
@@ -114,8 +175,8 @@ const Hero = styled(PageHero)`
     max-width: 15ch;
   }
   h1 em {
-    font-style: italic;
-    color: var(--text-muted);
+    font-style: normal;
+    color: var(--text-faint);
   }
 `
 
@@ -166,7 +227,7 @@ const Practice = styled.ul`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 26px;
     letter-spacing: -0.015em;
     line-height: 1.15;
@@ -189,16 +250,27 @@ const ExperiencePage = () => (
       </Container>
     </Hero>
 
-    <Container>
-      <Stats stats={experience.stats.map(s => (s.value === "integrations" ? { ...s, value: integrationCount } : s))} />
-    </Container>
-
     <Section id="journey">
       <Container>
         <SectionHeading eyebrow="Professional roots" title="Intern to senior engineer, in one place">
           {experience.summary} I joined as an intern in 2022 and have grown with the product ever since. This is what I
           shipped at each step.
         </SectionHeading>
+        <Before data-reveal>
+          <div className="role">
+            <time>{experience.before.period}</time>
+            <h3>{experience.before.title}</h3>
+            <span className="badge">Before Dashing</span>
+          </div>
+          <div className="detail">
+            <p>{experience.before.body}</p>
+            <Tags>
+              {experience.before.tags.map(t => (
+                <Tag key={t}>{t}</Tag>
+              ))}
+            </Tags>
+          </div>
+        </Before>
         <Journey />
       </Container>
     </Section>
@@ -209,13 +281,6 @@ const ExperiencePage = () => (
           {experience.integrationsIntro}
         </SectionHeading>
         <IntegrationsHub />
-      </Container>
-    </Section>
-
-    <Section id="github">
-      <Container>
-        <SectionHeading eyebrow="GitHub history" title={experience.github.title} />
-        <CommitChart />
       </Container>
     </Section>
 
@@ -260,7 +325,7 @@ const ExperiencePage = () => (
 
     <Section id="education">
       <Container>
-        <SectionHeading eyebrow="Education" title="University of York" />
+        <SectionHeading title="Education at the University of York" />
         <Education>
           {profile.education.map((e, i) => (
             <li key={e.award} data-reveal style={{ "--i": i }}>
@@ -295,8 +360,9 @@ export default ExperiencePage
 
 export const Head = () => (
   <Seo
-    title="Experience"
-    description="From intern to senior software engineer at Dashing Distribution Software since 2022: roles, what shipped, and the integrations behind the platform. Plus education at the University of York."
+    title="Experience: senior software engineer at Dashing Distribution Software"
+    label="Experience"
+    description="Hari Bhandari's path from intern to senior software engineer at Dashing Distribution Software: roles, what shipped, integrations and education."
     pathname="/experience/"
   />
 )

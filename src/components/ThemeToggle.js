@@ -6,8 +6,8 @@ const Toggle = styled.button`
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;

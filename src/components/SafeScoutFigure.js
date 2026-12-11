@@ -273,7 +273,7 @@ const Panel = styled.div`
 
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: 28px;
     letter-spacing: -0.015em;
     line-height: 1.1;
@@ -441,7 +441,7 @@ const Controls = styled.div`
     min-width: 44px;
     height: 44px;
     padding: 0 12px;
-    border-radius: 999px;
+    border-radius: var(--pill);
     border: 1px solid var(--line);
     background: transparent;
     color: var(--text-muted);

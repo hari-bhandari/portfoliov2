@@ -4,7 +4,7 @@
   "tags": ["Framing", "Data", "Engineering", "Writing", "Publication"],
   "entries": [
     {
-      "date": "2026-12-11",
+      "date": "2026-12-08",
       "tag": "Writing",
       "rq": ["RQ1", "RQ2", "RQ3"],
       "title": "Project outline and three research questions",
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "date": "2026-10-10",
+      "date": "2026-11-12",
       "tag": "Engineering",
       "rq": ["RQ1"],
       "title": "Zero-shot baseline pipeline, ready but not yet run",
@@ -34,7 +34,7 @@
       "links": []
     },
     {
-      "date": "2026-10-10",
+      "date": "2026-10-21",
       "tag": "Data",
       "rq": ["RQ1"],
       "title": "Auditing CAS Landslide and building a leakage-safe split",
@@ -47,7 +47,7 @@
       "links": []
     },
     {
-      "date": "2026-09-01",
+      "date": "2026-09-21",
       "display": "September 2026",
       "tag": "Framing",
       "rq": [],
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "date": "2025-01-01",
+      "date": "2025-08-27",
       "display": "2025",
       "tag": "Publication",
       "rq": [],

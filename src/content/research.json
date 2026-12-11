@@ -43,7 +43,7 @@
     ],
     "topic": "Safe autonomous drone inspection after landslides and floods, combining uncertainty-aware vision, inspection planning and runtime safety assurance. Landslides are the primary evaluation case, with flooding as a potential transfer case.",
     "rationale": [
-      "I grew up in Baglung, Nepal, where monsoon landslides cut off roads and villages. Drones can reach ground that responders cannot, but their perception is least reliable in unfamiliar terrain, poor light and wind.",
+      "Monsoon landslides cut off roads and villages. Drones can reach ground that responders cannot, but their perception is least reliable in unfamiliar terrain, poor light and wind.",
       "The real danger is a confident miss: a slope marked safe that is not. This project brings perception, planning and assurance together.",
       "A second drone is not automatically independent evidence. Separately trained perception models can make correlated errors, even when their architectures differ (Gottschalk, Rottmann and Saltagic, 2022). SafeScout will test when changing the viewpoint, sensor or model on a second drone reduces correlated misses."
     ],
@@ -131,6 +131,32 @@
           "title": "Regulation",
           "body": "How the UK CAA treats autonomous flight beyond visual line of sight."
         }
+      ]
+    },
+    "beyond": {
+      "title": "The drone is the test case, not the limit",
+      "intro": "SafeScout is about one decision: a machine has looked at something, is not sure, and has to choose between trusting itself, looking again and asking for help. Nothing about that decision is specific to drones or landslides. If the methods hold up here, they should carry over to other places where a machine's perception feeds a costly decision.",
+      "fields": [
+        {
+          "title": "Medical imaging",
+          "body": "When can a model's reading of a scan be trusted, and when should it go to a second reader?"
+        },
+        {
+          "title": "Infrastructure inspection",
+          "body": "Bridges, pylons and pipelines: where is a second pass worth the flight time?"
+        },
+        {
+          "title": "Autonomous vehicles",
+          "body": "Recognising unfamiliar conditions early enough to slow down or hand over."
+        },
+        {
+          "title": "Industrial robots",
+          "body": "Stopping, or asking, before acting on something the system has not seen before."
+        }
+      ],
+      "impact": [
+        "I am driven by impact. I want this work to be used, not only published: by the teams who fly after a disaster, and by the people who have to decide whether an autonomous system can be trusted.",
+        "The wider aim is that we come to understand machines better: when their confidence means something, when it does not, and how to tell the difference before it matters."
       ]
     },
     "roadmap": [

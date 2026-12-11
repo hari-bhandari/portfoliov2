@@ -88,7 +88,7 @@ const List = styled.ol`
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 5px 9px;
-    border-radius: 999px;
+    border-radius: var(--pill);
     color: var(--accent-ink);
     background: var(--accent-soft);
   }
@@ -103,7 +103,7 @@ const List = styled.ol`
   }
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-size: clamp(24px, 2.4vw, 30px);
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -162,7 +162,7 @@ const LogList = ({ entries, compact = false }) => {
   return (
     <List ref={ref}>
       {entries.map((e, i) => (
-        <li key={`${e.date}-${e.title}`} data-reveal style={{ "--i": Math.min(i, 4) }}>
+        <li key={`${e.date}-${e.title}`} id={`entry-${e.date}`} data-reveal style={{ "--i": Math.min(i, 4) }}>
           <div className="when">
             <time dateTime={e.date}>{formatLogDate(e)}</time>
             <span className="tag">{e.tag}</span>

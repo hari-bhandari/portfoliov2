@@ -9,8 +9,8 @@ export const onRenderBody = ({ setHtmlAttributes, setPreBodyComponents, setHeadC
   setHtmlAttributes({ lang: "en-GB" })
   setHeadComponents([
     <meta key="color-scheme" name="color-scheme" content="dark light" />,
-    // The display serif and body sans are above the fold on every page; fetch them before CSS asks.
-    ...["newsreader-latin-wght-normal", "inter-latin-wght-normal"].map(name => (
+    // One grotesque sets everything above the fold; fetch it before CSS asks.
+    ...["schibsted-grotesk-latin"].map(name => (
       <link
         key={name}
         rel="preload"

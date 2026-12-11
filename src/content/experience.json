@@ -33,36 +33,18 @@
     "Production troubleshooting",
     "Reusable application patterns"
   ],
-  "lede": "I have spent my whole professional life so far at one company, Dashing Distribution Software, growing from intern to senior engineer while studying at York. It is where I learned architecture, integrations and what production really asks of software.",
+  "lede": "I have been building software since 2015. I started out freelancing for local businesses and on Fiverr alongside my studies, then joined Dashing Distribution Software as an intern and grew into a senior engineer while studying at York. It is where I learned architecture, integrations and what production really asks of software.",
+  "before": {
+    "title": "Freelance designer and developer",
+    "period": "2015 to 2022",
+    "body": "I have been building apps since 2015. Before Dashing, and alongside my studies, I freelanced for local businesses and on Fiverr, designing interfaces in Figma and building them.",
+    "tags": ["Figma", "UI design", "Web development", "Local businesses", "Fiverr"]
+  },
   "roots": [
-    "Dashing builds the software that electronic component distributors run their businesses on. I joined as an intern in 2022, was made a developer within two months, and have led architecture on its newest platform.",
-    "Most of that work is connecting things: payments, accounting, carriers, mailboxes, pricing data and AI models, all behind one product that has to stay dependable. It adds up to more than 7,700 commits and 1,340 merged pull requests."
+    "Dashing builds the software that electronic component distributors run their businesses on. After freelancing in design and development, I joined as an intern in 2022, was made a developer within two months, and have led architecture on its newest platform.",
+    "Most of that work is connecting things: payments, accounting, carriers, mailboxes, pricing data and AI models, all behind one product that has to stay dependable."
   ],
   "integrationsIntro": "A trading platform is only as useful as the systems it talks to. These are the external services where I wrote most of the integration, counted from the codebases and grouped by what they do. Vendor names only; customers stay private.",
-  "stats": [
-    {
-      "value": 7700,
-      "suffix": "+",
-      "unit": "commits",
-      "label": "On the main branches of Dashing's repositories since July 2022"
-    },
-    {
-      "value": 1340,
-      "suffix": "+",
-      "unit": "merged PRs",
-      "label": "Pull requests merged across the organisation"
-    },
-    {
-      "value": "integrations",
-      "unit": "integrations",
-      "label": "External services where I wrote most of the integration"
-    },
-    {
-      "value": 4,
-      "unit": "roles",
-      "label": "Intern, engineer, project lead and architect, senior engineer"
-    }
-  ],
   "journey": [
     {
       "title": "Software Engineering Intern",
@@ -137,8 +119,8 @@
   ],
   "awards": [
     {
-      "title": "York Award with Excellence",
-      "body": "University of York."
+      "title": "Two-time York Award winner",
+      "body": "University of York, including the York Award with Excellence."
     },
     {
       "title": "Cognizant Scholarship",
@@ -147,41 +129,6 @@
     {
       "title": "Enigma Scholarship",
       "body": "Awarded by Dr Max Noble, CEO of VISFO, for outstanding performance in computer science."
-    },
-    {
-      "title": "Rapid promotion at Dashing",
-      "body": "From intern to developer within two months, taking on major responsibilities in the business."
     }
-  ],
-  "github": {
-    "title": "Five years of commits",
-    "note": "Commits I authored on the default branches of Dashing's repositories, by year. Counted from git history on 11 December 2026; 2022 starts in July.",
-    "years": [
-      {
-        "year": "2022",
-        "commits": 280
-      },
-      {
-        "year": "2023",
-        "commits": 1086
-      },
-      {
-        "year": "2024",
-        "commits": 1773
-      },
-      {
-        "year": "2025",
-        "commits": 2100
-      },
-      {
-        "year": "2026",
-        "commits": 2514
-      }
-    ],
-    "facts": [
-      "Top contributor to ERP V2, with about 43% of the commits on its main branch",
-      "Sole or main author of the excess stock system, the licensing API, the shop and the updater",
-      "Set up most of the CI and release workflows for ERP V2"
-    ]
-  }
+  ]
 }

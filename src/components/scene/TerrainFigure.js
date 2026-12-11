@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import styled from "styled-components"
+import { glass } from "../ui"
 import { prefersReducedMotion } from "../../hooks/motion"
 
 const Figure = styled.figure`
@@ -24,10 +25,12 @@ const Figure = styled.figure`
 `
 
 const Hud = styled.figcaption`
+  ${glass};
   position: absolute;
   left: 0;
-  right: 0;
   bottom: 0;
+  max-width: calc(100% - 24px);
+  padding: 12px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -81,7 +84,7 @@ const Meter = styled.span`
     inset: 0;
     transform-origin: left;
     transform: scaleX(var(--v, 1));
-    background: var(--text-muted);
+    background: var(--grad);
     transition: transform 0.6s linear;
   }
 `
