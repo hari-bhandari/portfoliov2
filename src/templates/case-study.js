@@ -358,7 +358,6 @@ export const Head = ({ pageContext }) => {
       inLanguage: "en-GB",
       author: personRef,
       creator: personRef,
-      sourceOrganization: { "@type": "Organization", name: p.context },
     },
   ]
   return (

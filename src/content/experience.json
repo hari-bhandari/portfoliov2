@@ -65,7 +65,7 @@
       "short": "Aug 2022",
       "note": "Alongside the first two years of my degree.",
       "shipped": [
-        "Led Excess Stock Management from concept to production",
+        "Led a surplus inventory platform from concept to production",
         "Spreadsheet import built for more than 100,000 rows at once",
         "Bids, consignment, purchase orders and inspection workflows",
         "OEM Secrets pricing and a WooCommerce shop integration",
@@ -80,9 +80,9 @@
       "shipped": [
         "Started ERP V2 in November 2023 and led its architecture and delivery",
         "Accounting, shipping and mail integrations: QuickBooks Online, Xero, EasyPost and Microsoft 365",
-        "A message queue linking the ERP and the excess stock system",
+        "A message queue linking the ERP and the surplus inventory platform",
         "Inspections, real-time TV dashboards and multi-currency quoting",
-        "Ask Dashing and an in-app AI copilot; AI-assisted tariff codes and RFQ email parsing"
+        "A customer support assistant and an in-app AI copilot; AI-assisted tariff codes and RFQ email parsing"
       ]
     },
     {

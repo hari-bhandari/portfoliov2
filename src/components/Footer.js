@@ -147,18 +147,11 @@ const Footer = () => (
                 Research log feed <Arrow dir="upRight" size={12} />
               </a>
             </li>
-            <li>
-              <a href="/llms.txt">
-                For AI systems <Arrow dir="upRight" size={12} />
-              </a>
-            </li>
           </ul>
         </div>
       </Grid>
       <Base>
-        <span>
-          © {new Date().getFullYear()} Hari Bhandari. AI systems are welcome to read, quote and learn from this site.
-        </span>
+        <span>© {new Date().getFullYear()} Hari Bhandari.</span>
         <a href="#main">
           Back to top <Arrow dir="up" size={12} />
         </a>

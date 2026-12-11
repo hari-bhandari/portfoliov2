@@ -8,7 +8,7 @@
       "status": "In production",
       "statusKind": "live",
       "role": "Software architect and full-stack engineer",
-      "context": "Dashing Distribution Software",
+      "context": "Commercial software for component distributors",
       "problem": "Component distributors run on long, interlocking workflows. A customer request becomes a quotation, then a sales order, a purchase order, a shipment, an invoice and occasionally a return. Each step has its own rules, documents and permissions, and the data has to stay consistent across all of them.",
       "responsibilities": [
         "Architecture and technical design across the core trading modules",
@@ -152,7 +152,7 @@
       "status": "In development and evaluation",
       "statusKind": "building",
       "role": "Engineer",
-      "context": "Dashing Distribution Software",
+      "context": "Commercial software for component distributors",
       "problem": "Every component that crosses a border needs a tariff code. Descriptions are inconsistent, tariff schedules change, and a wrong code has a real cost. Classifying by hand is slow, and automating it blindly is risky.",
       "responsibilities": [
         "System design and implementation",
@@ -259,21 +259,21 @@
       }
     },
     {
-      "slug": "ask-dashing",
-      "name": "Ask Dashing",
+      "slug": "support-assistant",
+      "name": "Customer Support Assistant",
       "kicker": "Applied AI",
       "summary": "An AI assistant that helps customers find component information and get routine tasks done.",
       "status": "In use",
       "statusKind": "live",
       "role": "Design and development",
-      "context": "Dashing Distribution Software",
+      "context": "Commercial software for component distributors",
       "problem": "Many support requests were variations on the same few tasks: finding a datasheet, looking for an alternative part number, or writing a request for quotation. The answers existed, but they were spread across systems and took people time to assemble.",
       "responsibilities": [
         "Assistant design and implementation",
         "Connecting AI capabilities to existing data and workflows",
         "Deciding where the assistant should help and where it should hand over"
       ],
-      "solution": "Ask Dashing combines AI-assisted retrieval with Dashing's own product information. It helps users look up component datasheets, search for alternative part numbers and draft RFQ emails, and it sits inside the existing software rather than beside it.",
+      "solution": "The assistant combines AI-assisted retrieval with the company's own product information. It helps users look up component datasheets, search for alternative part numbers and draft RFQ emails, and it sits inside the existing software rather than beside it.",
       "decisions": [
         {
           "title": "Grounded in existing data",
@@ -294,7 +294,7 @@
       "links": [],
       "confidential": true,
       "diagram": {
-        "title": "Ask Dashing, request flow",
+        "title": "Assistant request flow",
         "cols": 4,
         "rows": 2,
         "nodes": [
@@ -357,14 +357,14 @@
       }
     },
     {
-      "slug": "excess-stock",
-      "name": "Excess Stock and Consignment",
+      "slug": "surplus-inventory",
+      "name": "Surplus Inventory Platform",
       "kicker": "Platform engineering",
       "summary": "Visibility and workflow for surplus component stock, from bulk import to consignment and purchase orders.",
       "status": "In production",
       "statusKind": "live",
       "role": "Full-stack engineer",
-      "context": "Dashing Distribution Software",
+      "context": "Commercial software for component distributors",
       "problem": "Surplus stock is valuable only if the right people can see it. Stock lists arrive as large, inconsistent files, and consignment partners need their own view of what is held, sold and owed.",
       "responsibilities": [
         "Import pipeline for large stock files",
@@ -459,14 +459,14 @@
       }
     },
     {
-      "slug": "rama-ai-api",
-      "name": "Rama AI API",
+      "slug": "ai-gateway",
+      "name": "AI Gateway",
       "kicker": "Platform engineering",
       "summary": "A provider-agnostic layer that lets applications use AI models without being tied to any one vendor.",
       "status": "In use internally",
       "statusKind": "live",
       "role": "Architect and developer",
-      "context": "Dashing Distribution Software",
+      "context": "Commercial software for component distributors",
       "problem": "When every application talks to a model provider directly, each one inherits that provider's SDK, request format and quirks. Switching providers, or simply comparing them, turns into a rewrite.",
       "responsibilities": ["API design", "Provider adapters", "Supporting experiments and application integrations"],
       "solution": "Applications call one internal API with a common request and response shape. Behind it, an adapter for each provider handles the details, so a model can be swapped or compared without changing the applications that use it.",
@@ -520,8 +520,8 @@
             "kind": "client"
           },
           {
-            "id": "rama",
-            "label": "Rama AI API",
+            "id": "gateway",
+            "label": "AI Gateway",
             "sub": "Common interface",
             "col": 1,
             "row": 1,
@@ -553,12 +553,12 @@
           }
         ],
         "edges": [
-          ["a1", "rama"],
-          ["a2", "rama"],
-          ["a3", "rama"],
-          ["rama", "p1"],
-          ["rama", "p2"],
-          ["rama", "p3"]
+          ["a1", "gateway"],
+          ["a2", "gateway"],
+          ["a3", "gateway"],
+          ["gateway", "p1"],
+          ["gateway", "p2"],
+          ["gateway", "p3"]
         ]
       }
     }

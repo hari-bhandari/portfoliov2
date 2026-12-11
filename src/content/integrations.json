@@ -114,7 +114,7 @@
         },
         {
           "name": "AWS SQS",
-          "use": "Message queue between the ERP and the excess stock system"
+          "use": "Message queue between the ERP and the surplus inventory platform"
         },
         {
           "name": "GitHub Releases",

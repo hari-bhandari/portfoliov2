@@ -90,8 +90,8 @@ const ProjectsPage = () => (
           <Words text="Projects and case studies" />
         </h1>
         <Lede>
-          Most of my work is commercial software for the electronic components distribution industry, built at Dashing
-          Distribution Software. The case studies cover the problem, the architecture and the decisions behind each one.
+          Most of my work is commercial software for the electronic components distribution industry. The case studies
+          cover the problem, the architecture and the decisions behind each one.
         </Lede>
       </Container>
     </PageHero>
@@ -109,7 +109,7 @@ const ProjectsPage = () => (
 
     <Section>
       <Container>
-        <SectionHeading eyebrow="Also at Dashing" title="More engineering work" />
+        <SectionHeading eyebrow="Also" title="More engineering work" />
         <MoreGrid>
           {projects.more.map((m, i) => (
             <li key={m.name} data-reveal style={{ "--i": i }}>
