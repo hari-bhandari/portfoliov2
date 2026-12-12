@@ -533,15 +533,6 @@ const IndexPage = () => {
               >
                 its own perception is unreliable
               </Peek>
-              . I'm also a senior software engineer at{" "}
-              <Peek
-                href={profile.links.dashing}
-                title="Dashing Distribution Software"
-                note="Software that electronic component distributors run their businesses on. I joined in 2022."
-                where="dashingdisty.com"
-              >
-                Dashing Distribution Software
-              </Peek>
               . Since 2015 I've loved building products that help businesses and make people's lives easier.
             </p>
             <div className="links">
