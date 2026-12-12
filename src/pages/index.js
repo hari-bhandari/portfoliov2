@@ -418,6 +418,9 @@ const List = styled.ol`
     position: relative;
     transition: padding-left 0.35s var(--ease);
   }
+  .item.linked h3 a {
+    cursor: var(--cursor-open);
+  }
   .item.linked h3 a::after {
     content: "";
     position: absolute;

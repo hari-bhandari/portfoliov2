@@ -184,7 +184,7 @@ const MapLane = styled.div`
     }
   }
   .site {
-    cursor: pointer;
+    cursor: var(--cursor-scan);
   }
   .drone {
     transition: transform 1.1s var(--ease-in-out);

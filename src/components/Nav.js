@@ -53,14 +53,6 @@ const Brand = styled(Link)`
   font-size: 21px;
   letter-spacing: -0.01em;
   color: var(--text);
-
-  svg {
-    flex: none;
-    transition: transform 0.6s var(--ease);
-  }
-  &:hover svg {
-    transform: rotate(-90deg);
-  }
 `
 
 const Links = styled.ul`

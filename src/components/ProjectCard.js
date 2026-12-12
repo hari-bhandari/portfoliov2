@@ -135,6 +135,8 @@ const Stage = styled.div`
 `
 
 const CoverLink = styled(Link)`
+  cursor: var(--cursor-open);
+
   &::before {
     content: "";
     position: absolute;

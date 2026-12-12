@@ -15,6 +15,10 @@ const GlobalStyle = createGlobalStyle`
     --nav-h: 64px;
 
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Custom cursors. A survey reticle where you choose somewhere to inspect, and an arrow disc on the
+       large links that open a page of their own. Each falls back to the system cursor. */
+    --cursor-scan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='9.5' stroke='%23fff' stroke-width='4.2'/%3E%3Cpath d='M16 2.5v6M16 23.5v6M2.5 16h6M23.500 16h6' stroke='%23fff' stroke-width='4.2'/%3E%3Ccircle cx='16' cy='16' r='9.5' stroke='%23141412' stroke-width='1.8'/%3E%3Cpath d='M16 2.5v6M16 23.5v6M2.5 16h6M23.500 16h6' stroke='%23141412' stroke-width='1.8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff5a1f' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E") 16 16, crosshair;
+    --cursor-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23ff5a1f' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M11.5 18h12.500M19 12.500l5.500 5.500-5.500 5.500' fill='none' stroke='%23141412' stroke-width='2.6' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") 16 16, pointer;
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   }
 

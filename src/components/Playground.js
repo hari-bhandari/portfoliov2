@@ -191,7 +191,7 @@ const Grid = styled.div`
     padding: 0;
     border: 0;
     background: color-mix(in srgb, var(--accent) var(--pct), var(--surface));
-    cursor: crosshair;
+    cursor: var(--cursor-scan);
     transition: background-color 0.35s var(--ease);
   }
   button:focus-visible {

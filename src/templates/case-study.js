@@ -182,6 +182,7 @@ const Decisions = styled.ol`
 
 const Next = styled(Link)`
   display: grid;
+  cursor: var(--cursor-open);
   gap: 10px;
   padding: clamp(40px, 6vw, 72px) 0;
   border-top: 1px solid var(--line);

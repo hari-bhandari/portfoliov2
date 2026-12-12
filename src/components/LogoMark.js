@@ -43,16 +43,31 @@ const pingAgain = keyframes`
   100% { opacity: 0; transform: scale(3.6); }
 `
 
-/* ---------- At rest and on hover ---------- */
+/* ---------- At rest: the drone holds position, and every so often pings and the ridge glints ---------- */
 
 const hover = keyframes`
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-0.7px); }
 `
+const idlePing = keyframes`
+  0% { opacity: 0.6; transform: scale(1); }
+  11% { opacity: 0; transform: scale(3.6); }
+  100% { opacity: 0; transform: scale(3.6); }
+`
+const idleGlint = keyframes`
+  0% { opacity: 0; stroke-dashoffset: 0.16; }
+  1.5% { opacity: 0.9; }
+  7% { opacity: 0.9; }
+  9% { opacity: 0; stroke-dashoffset: -1; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
+`
+
+/* ---------- Hover without a mouse to follow (keyboard focus, no JS): a scripted survey pass ---------- */
+
 const survey = keyframes`
   0% { transform: translate(0, 0); }
-  28% { transform: translate(-3.3px, -0.9px); }
-  68% { transform: translate(3.3px, -0.9px); }
+  28% { transform: translate(-2.8px, -0.9px); }
+  68% { transform: translate(2.8px, -0.9px); }
   100% { transform: translate(0, 0); }
 `
 const scan = keyframes`
@@ -67,17 +82,24 @@ const Mark = styled.svg`
   display: block;
   flex: none;
   overflow: visible;
+  transition: transform 0.7s ${spring};
 
   .tile,
+  .glyph,
   .dot,
   .fly,
   .bob,
-  .ring {
+  .ring,
+  .sheen {
     transform-box: fill-box;
     transform-origin: center;
   }
   .tile {
     transition: transform 0.55s ${spring};
+  }
+  .glyph,
+  .fly {
+    transition: transform 0.6s ${spring};
   }
   .ink {
     fill: none;
@@ -98,6 +120,12 @@ const Mark = styled.svg`
     stroke-width: 1.25px;
     vector-effect: non-scaling-stroke;
     opacity: 0;
+  }
+  .sheen {
+    opacity: 0;
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.6s ${spring};
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -125,11 +153,17 @@ const Mark = styled.svg`
     .bob {
       animation: ${hover} 3.6s ease-in-out 1.8s infinite;
     }
-    .ring {
+    .ring.first {
       animation: ${ping} 0.9s var(--ease) 1.35s both;
     }
+    .ring.again {
+      animation: ${idlePing} 9s var(--ease) 7s infinite;
+    }
+    .scan {
+      animation: ${idleGlint} 9s linear 7.5s infinite;
+    }
 
-    /* Hover: the tile leans in, the drone flies a short survey pass and a highlight runs along the ridge. */
+    /* Hover or focus with nothing to follow: the tile leans in and the drone flies a short pass. */
     a:hover &,
     a:focus-visible &,
     &:hover {
@@ -142,27 +176,115 @@ const Mark = styled.svg`
       .scan {
         animation: ${scan} 0.9s var(--ease) 0.1s both;
       }
-      .ring {
+      .ring.again {
         animation: ${pingAgain} 0.8s var(--ease) 1s both;
       }
+    }
+
+    /* With a mouse: the tile tilts in 3D towards the pointer, light slides across it, the letterform
+       shifts a little for depth, and the drone flies to wherever the pointer is. */
+    &&.live {
+      transform: perspective(220px) rotateX(calc(var(--py, 0) * -18deg)) rotateY(calc(var(--px, 0) * 18deg)) scale(1.12);
+      transition: transform 0.18s ease-out;
+
+      .tile {
+        transform: none;
+      }
+      .glyph {
+        transform: translate(calc(var(--px, 0) * 0.7px), calc(var(--py, 0) * 0.7px));
+        transition: transform 0.18s ease-out;
+      }
+      .fly {
+        animation: none;
+        transform: translate(calc(var(--px, 0) * 2.8px), calc(-0.7px + var(--py, 0) * 0.7px));
+        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      }
+      .sheen {
+        opacity: 0.5;
+        transform: translate(calc(var(--px, 0) * 11px), calc(var(--py, 0) * 11px));
+        transition:
+          opacity 0.3s var(--ease),
+          transform 0.18s ease-out;
+      }
+      .ring.again {
+        animation: ${pingAgain} 0.8s var(--ease) 0.15s both;
+      }
+    }
+
+    /* Press: the tile gives, then springs back. */
+    a:active && .tile,
+    &&:active .tile {
+      transform: scale(0.88);
+      transition-duration: 0.12s;
     }
   }
 `
 
+const clamp = v => Math.max(-1, Math.min(1, v))
+
 const LogoMark = ({ size = 32, ...props }) => {
   const { tile, ink } = logoColors
+  const ref = React.useRef(null)
+  const uid = React.useId().replace(/:/g, "")
+
+  // Follow the mouse across the whole link the mark sits in, so the drone also looks towards the name.
+  React.useEffect(() => {
+    const svg = ref.current
+    if (!svg || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return
+    const host = svg.closest("a") || svg
+    let frame = 0
+    const move = e => {
+      if (e.pointerType && e.pointerType !== "mouse") return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const r = svg.getBoundingClientRect()
+        svg.style.setProperty("--px", clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 1.4)).toFixed(3))
+        svg.style.setProperty("--py", clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 0.9)).toFixed(3))
+        svg.classList.add("live")
+      })
+    }
+    const leave = () => {
+      cancelAnimationFrame(frame)
+      svg.classList.remove("live")
+      svg.style.setProperty("--px", 0)
+      svg.style.setProperty("--py", 0)
+    }
+    host.addEventListener("pointermove", move)
+    host.addEventListener("pointerleave", leave)
+    return () => {
+      cancelAnimationFrame(frame)
+      host.removeEventListener("pointermove", move)
+      host.removeEventListener("pointerleave", leave)
+    }
+  }, [])
+
   return (
-    <Mark width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false" {...props}>
+    <Mark ref={ref} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false" {...props}>
+      <defs>
+        <clipPath id={`${uid}-clip`}>
+          <rect width="32" height="32" rx="9" />
+        </clipPath>
+        <radialGradient id={`${uid}-sheen`}>
+          <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
       <g className="tile">
         <rect width="32" height="32" rx="9" fill={tile} />
-        <path className="ink draw a" d="M9.5 23.5V9" pathLength="1" stroke={ink} />
-        <path className="ink draw c" d="M22.5 23.5V9" pathLength="1" stroke={ink} />
-        <path className="ink ridge draw b" d="M9.5 21.5l6.5-6.8 6.5 6.8" pathLength="1" stroke={ink} />
-        <path className="ink ridge scan" d="M9.5 21.5l6.5-6.8 6.5 6.8" pathLength="1" stroke="#fff1e6" />
-        <g className="dot">
-          <g className="fly">
-            <circle className="ring" cx="16" cy="7.9" r="1.9" stroke={ink} />
-            <circle className="bob" cx="16" cy="7.9" r="1.9" fill={ink} />
+        <g clipPath={`url(#${uid}-clip)`}>
+          <circle className="sheen" cx="16" cy="16" r="15" fill={`url(#${uid}-sheen)`} />
+        </g>
+        <g className="glyph">
+          <path className="ink draw a" d="M9.5 23.5V9" pathLength="1" stroke={ink} />
+          <path className="ink draw c" d="M22.5 23.5V9" pathLength="1" stroke={ink} />
+          <path className="ink ridge draw b" d="M9.5 21.5l6.5-6.8 6.5 6.8" pathLength="1" stroke={ink} />
+          <path className="ink ridge scan" d="M9.5 21.5l6.5-6.8 6.5 6.8" pathLength="1" stroke="#fff1e6" />
+          <g className="dot">
+            <g className="fly">
+              <circle className="ring first" cx="16" cy="7.9" r="1.9" stroke={ink} />
+              <circle className="ring again" cx="16" cy="7.9" r="1.9" stroke={ink} />
+              <circle className="bob" cx="16" cy="7.9" r="1.9" fill={ink} />
+            </g>
           </g>
         </g>
       </g>
