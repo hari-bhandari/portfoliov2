@@ -380,16 +380,32 @@ const EquationWrap = styled.div`
     line-height: 1.05;
     letter-spacing: -0.03em;
   }
-  .eq span {
-    display: inline-block;
-  }
   .eq .op {
+    display: inline-block;
     color: var(--text-faint);
     font-style: normal;
   }
   .eq .term {
-    font-style: italic;
+    display: inline-block;
     position: relative;
+  }
+  .eq .term button {
+    font: inherit;
+    font-style: italic;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: help;
+    transition: color 0.25s var(--ease);
+  }
+  .eq .term.left button {
+    font-style: normal;
+  }
+  .eq .term:hover button,
+  .eq .term:focus-within button {
+    color: var(--accent-ink);
   }
   .eq .term::after {
     content: "";
@@ -402,41 +418,122 @@ const EquationWrap = styled.div`
     transform-origin: left;
     transform: scaleX(0);
     transition: transform 0.9s var(--ease) calc(0.5s + var(--i, 0) * 0.18s);
+    pointer-events: none;
   }
   &.is-visible .eq .term::after,
   html:not(.js-reveal) & .eq .term::after {
     transform: scaleX(1);
   }
-  p {
+
+  /* Each term explains itself on hover, focus or tap. The card never takes the pointer. */
+  .eq .pop {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    bottom: calc(100% + 14px);
+    width: max-content;
+    max-width: min(300px, 70vw);
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-lift);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-align: left;
+    color: var(--text-muted);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+    transform-origin: 24px 100%;
+    filter: blur(4px);
+    transition:
+      opacity 0.18s var(--ease),
+      transform 0.18s var(--ease),
+      filter 0.18s var(--ease),
+      visibility 0s 0.18s;
+  }
+  .eq .term.end .pop {
+    left: auto;
+    right: 0;
+    transform-origin: calc(100% - 24px) 100%;
+  }
+  .eq .pop b {
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--text);
+  }
+  .eq .term:hover .pop,
+  .eq .term:focus-within .pop {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 0.32s var(--ease) 0.08s,
+      transform 0.42s var(--ease) 0.08s,
+      filter 0.32s var(--ease) 0.08s,
+      visibility 0s 0.08s;
+  }
+
+  > p {
     max-width: 58ch;
     color: var(--text-muted);
     font-size: clamp(17px, 1.5vw, 19px);
   }
 `
 
-export const Equation = ({ equation }) => (
-  <EquationWrap data-reveal>
-    <div className="eq" role="math" aria-label={`${equation.left} equals ${equation.terms.join(" times ")}`}>
-      <span aria-hidden="true">{equation.left}</span>
-      <span className="op" aria-hidden="true">
-        =
-      </span>
-      {equation.terms.map((t, i) => (
-        <React.Fragment key={t}>
-          {i > 0 && (
-            <span className="op" aria-hidden="true">
-              ×
-            </span>
-          )}
-          <span className="term" style={{ "--i": i }} aria-hidden="true">
-            {t}
-          </span>
-        </React.Fragment>
-      ))}
-    </div>
-    <p>{equation.caption}</p>
-  </EquationWrap>
-)
+const Term = ({ label, note, index, className }) => {
+  const id = `eq-term-${index}`
+  return (
+    <span className={`term ${className || ""}`} style={{ "--i": index }}>
+      <button type="button" aria-describedby={note ? id : undefined}>
+        {label}
+      </button>
+      {note && (
+        <span className="pop" role="tooltip" id={id}>
+          <b>{label}</b>
+          <span>{note}</span>
+        </span>
+      )}
+    </span>
+  )
+}
+
+export const Equation = ({ equation }) => {
+  const notes = equation.notes || {}
+  return (
+    <EquationWrap data-reveal>
+      <div className="eq">
+        <span className="visually-hidden">
+          {equation.left} equals {equation.terms.join(" times ")}.
+        </span>
+        <Term label={equation.left} note={notes[equation.left]} index={0} className="left" />
+        <span className="op" aria-hidden="true">
+          =
+        </span>
+        {equation.terms.map((t, i) => (
+          <React.Fragment key={t}>
+            {i > 0 && (
+              <span className="op" aria-hidden="true">
+                ×
+              </span>
+            )}
+            <Term label={t} note={notes[t]} index={i + 1} className={i === equation.terms.length - 1 ? "end" : ""} />
+          </React.Fragment>
+        ))}
+      </div>
+      <p>{equation.caption}</p>
+    </EquationWrap>
+  )
+}
 
 /* ---------- Research questions ---------- */
 

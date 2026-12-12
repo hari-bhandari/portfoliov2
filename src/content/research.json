@@ -8,6 +8,11 @@
     "equation": {
       "left": "Risk",
       "terms": ["P(miss)", "consequence"],
+      "notes": {
+        "Risk": "The expected cost of calling a site clear when it is not. The drone goes back first to the places where this is highest.",
+        "P(miss)": "The probability that a hazard is really there at a site the detector marked clear. It is only useful if it is well calibrated, which is what the first research question tests.",
+        "consequence": "How much a miss would matter at that site. An unstable slope above a road or a village counts for more than one above empty ground."
+      },
       "caption": "Risk is the product of likelihood and impact. For a site the detector marks clear, the expected cost of a miss depends on the probability that a hazard is actually present and the consequence of overlooking it."
     },
     "aim": [
