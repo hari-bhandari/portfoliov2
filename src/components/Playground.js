@@ -160,7 +160,7 @@ const Board = styled.div`
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
-    cursor: pointer;
+    cursor: var(--cursor-link);
   }
   .lenses button:last-child {
     border-right: 0;
@@ -224,7 +224,7 @@ const Grid = styled.div`
   }
   button[data-seen="clear"],
   button[data-seen="hazard"] {
-    cursor: default;
+    cursor: var(--cursor-arrow);
   }
   button[data-seen="clear"] {
     background: var(--surface-2);
@@ -401,7 +401,7 @@ const Panel = styled.div`
     color: var(--text);
     font-size: 14.5px;
     font-weight: 500;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     transition:
       background-color 0.25s var(--ease),
       color 0.25s var(--ease);
@@ -418,7 +418,7 @@ const Panel = styled.div`
   }
   .actions button:disabled {
     opacity: 0.45;
-    cursor: default;
+    cursor: var(--cursor-arrow);
   }
   .note {
     font-size: 13.5px;

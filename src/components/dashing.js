@@ -384,7 +384,7 @@ const HubStage = styled.div`
     animation: flow 1.2s linear infinite;
   }
   .node {
-    cursor: pointer;
+    cursor: var(--cursor-link);
   }
   .node circle {
     fill: var(--surface);
@@ -494,7 +494,7 @@ const HubPanel = styled.div`
     background: transparent;
     color: var(--text-muted);
     font-size: 13.5px;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     transition:
       color 0.3s var(--ease),
       border-color 0.3s var(--ease),

@@ -67,7 +67,7 @@ const Submit = styled.button`
   color: var(--bg);
   font: inherit;
   font-weight: 500;
-  cursor: pointer;
+  cursor: var(--cursor-link);
   transition:
     background-color 0.3s var(--ease),
     border-color 0.3s var(--ease);

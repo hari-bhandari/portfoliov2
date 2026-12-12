@@ -146,7 +146,7 @@ const Filters = styled.div`
     background: transparent;
     color: var(--text-muted);
     font-size: 14px;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     transition:
       color 0.3s var(--ease),
       border-color 0.3s var(--ease),

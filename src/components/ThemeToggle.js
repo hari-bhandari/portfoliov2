@@ -10,7 +10,7 @@ const Toggle = styled.button`
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text-muted);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   transition:
     color 0.3s var(--ease),
     border-color 0.3s var(--ease);

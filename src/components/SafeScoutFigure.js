@@ -447,7 +447,7 @@ const Controls = styled.div`
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 12px;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     transition:
       color 0.3s var(--ease),
       border-color 0.3s var(--ease),

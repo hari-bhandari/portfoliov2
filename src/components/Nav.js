@@ -119,7 +119,7 @@ const MenuButton = styled.button`
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   place-items: center;
 
   ${bp.md} {
