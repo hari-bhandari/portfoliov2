@@ -9,12 +9,12 @@ const INK = "#101418"
 const MUTED = "#4d555e"
 const ACCENT = "#e4480c"
 
-// The artwork lives in the component; pull the template out so there is one source of truth.
-const src = readFileSync(new URL("../src/components/LogoMark.js", import.meta.url), "utf8")
-const colors = Object.fromEntries(
-  [...src.match(/logoColors = \{([^}]+)\}/)[1].matchAll(/(\w+): "([^"]+)"/g)].map(([, k, v]) => [k, v]),
-)
-const logo = src.match(/logoSvgBody = [^`]+`([\s\S]+?)`/)[1].replace(/\$\{(\w+)\}/g, (_, k) => colors[k])
+// Share the geometry with the animated mark without parsing component source.
+const mark = JSON.parse(readFileSync(new URL("../src/components/logo.json", import.meta.url), "utf8"))
+const logo = `
+  <rect width="32" height="32" rx="${mark.radius}" fill="${mark.tile}"/>
+  <path d="${mark.posts.join(" ")} ${mark.drone}" fill="${mark.ink}"/>
+  <path d="${mark.ridge}" fill="none" stroke="${mark.ink}" stroke-width="${mark.weight}"/>`
 
 const out = rel => fileURLToPath(new URL(rel, import.meta.url))
 
