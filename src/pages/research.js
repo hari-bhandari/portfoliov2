@@ -380,7 +380,7 @@ const ResearchPage = () => {
             />
           </SceneFrame>
           <p style={{ marginTop: 14, fontSize: 13.5, color: "var(--text-faint)" }}>
-            The terrain is an illustrative animation, not data.{" "}
+            Tap or click the terrain to send the drone there. It is an illustration, not data.{" "}
             <TextLink to="/playground/">Try the idea in the playground</TextLink>
           </p>
         </Container>

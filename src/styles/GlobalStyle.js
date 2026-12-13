@@ -212,6 +212,13 @@ const GlobalStyle = createGlobalStyle`
   /* Cross-fade between themes where the browser supports view transitions. */
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: 0.45s; }
+  /* The theme switch draws its own circular wipe, so the default cross-fade steps aside. */
+  .theme-wipe::view-transition-old(root),
+  .theme-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  .theme-wipe::view-transition-old(root) { z-index: 0; }
+  .theme-wipe::view-transition-new(root) { z-index: 1; }
+  /* Colours change at once under the wipe; easing them as well would smear its edge. */
+  .theme-wipe, .theme-wipe *, .theme-wipe *::before, .theme-wipe *::after { transition: none !important; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

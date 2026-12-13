@@ -95,6 +95,7 @@ const CursorTrail = () => {
     let ty = 0
     let frame = 0
     let started = false
+    let checked = 0
 
     const tick = () => {
       x += (tx - x) * 0.22
@@ -112,6 +113,12 @@ const CursorTrail = () => {
         y = ty
       }
       el.dataset.on = "true"
+      // The cursor under the pointer can change without the pointer entering anything new (the hero
+      // terrain does this), so look again a few times a second.
+      if (e.timeStamp - checked > 140) {
+        checked = e.timeStamp
+        el.dataset.mode = modeFor(e.target)
+      }
       if (!frame) frame = requestAnimationFrame(tick)
     }
     const over = e => {

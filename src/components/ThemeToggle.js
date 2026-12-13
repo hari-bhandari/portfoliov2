@@ -37,14 +37,31 @@ const ThemeToggle = () => {
   }, [])
 
   const next = theme === "light" ? "dark" : "light"
-  const toggle = () => {
+  const toggle = e => {
     const apply = () => {
       document.documentElement.dataset.theme = next
     }
-    // Cross-fade the whole page where view transitions exist; otherwise switch straight away.
+    // Where view transitions exist, the new theme opens out from the button as a growing circle;
+    // otherwise it switches straight away.
+    const root = document.documentElement
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (document.startViewTransition && !reduced) document.startViewTransition(apply)
-    else apply()
+    if (document.startViewTransition && !reduced) {
+      const box = e.currentTarget.getBoundingClientRect()
+      const x = box.left + box.width / 2
+      const y = box.top + box.height / 2
+      const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+      root.classList.add("theme-wipe")
+      const transition = document.startViewTransition(apply)
+      transition.ready
+        .then(() =>
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+            { duration: 700, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+          ),
+        )
+        .catch(() => {})
+      transition.finished.finally(() => root.classList.remove("theme-wipe"))
+    } else apply()
     try {
       localStorage.setItem("theme", next)
     } catch (e) {

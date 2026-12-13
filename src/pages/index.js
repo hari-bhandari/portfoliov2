@@ -549,7 +549,7 @@ const IndexPage = () => {
                 Research log <Arrow size={14} />
               </InlineLink>
             </div>
-            <p className="note">The terrain is an illustrative animation, not data.</p>
+            <p className="note">Tap or click the terrain to send the drone there. It is an illustration, not data.</p>
           </Opening>
         </Container>
       </Hero>
