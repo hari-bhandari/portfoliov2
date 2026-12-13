@@ -8,199 +8,93 @@ import research from "../content/research.json"
 import experience from "../content/experience.json"
 import log from "../content/log.json"
 import Seo from "../components/Seo"
-import TerrainFigure from "../components/scene/TerrainFigure"
+import Survey from "../components/scene/Survey"
 import SafeScoutFigure from "../components/SafeScoutFigure"
 import Playground from "../components/Playground"
 import LogList from "../components/LogList"
 import { Equation } from "../components/research"
 import { Ladder } from "../components/dashing"
-import { Arrow, Container, TextLink, bp } from "../components/ui"
+import { Arrow, Button, Container, TextLink, bp } from "../components/ui"
 
 const rise = keyframes`
-  from { opacity: 0.01; transform: translate3d(0, 12px, 0); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(16px); }
 `
-
 const lift = keyframes`
-  from { transform: translate3d(0, 105%, 0); }
-  to { transform: none; }
+  from { transform: translateY(110%) rotate(2deg); }
 `
-
-const draw = keyframes`
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-`
-
-/* ---------- Opening: the name, one honest paragraph, and the terrain ---------- */
 
 const Hero = styled.section`
   position: relative;
-  min-height: min(100svh, 900px);
-  display: flex;
+  isolation: isolate;
+  min-height: clamp(730px, 100svh, 1040px);
+  display: grid;
   align-items: center;
-  padding: calc(var(--nav-h) + 40px) 0 clamp(40px, 7vw, 88px);
   overflow: hidden;
+  padding: calc(var(--nav-h) + 42px) 0 clamp(200px, 27svh, 280px);
 
   ${bp.md} {
-    min-height: 0;
     display: block;
-    padding-bottom: 24px;
-  }
-`
-
-const settle = keyframes`
-  from { opacity: 0; filter: blur(14px); transform: scale(1.05); }
-  to { opacity: 1; filter: blur(0); transform: none; }
-`
-
-const drift = keyframes`
-  to { transform: translate3d(0, 90px, 0); opacity: 0.25; }
-`
-
-/* Keeps the terrain tied to the text column, so on a very wide screen it does not run off to the edge. */
-const StageBox = styled.div`
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  left: 50%;
-  width: min(100%, calc(var(--max) + var(--gutter) * 2 + 280px));
-  transform: translateX(-50%);
-  pointer-events: none;
-
-  ${bp.md} {
-    position: static;
-    width: auto;
-    transform: none;
-  }
-`
-
-const Stage = styled.div`
-  position: absolute;
-  top: 0;
-  bottom: 6%;
-  left: 38%;
-  right: 0;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 20%, #000 62%, #000 86%, transparent 100%),
-    linear-gradient(0deg, transparent 0%, #000 26%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 20%, #000 62%, #000 86%, transparent 100%),
-    linear-gradient(0deg, transparent 0%, #000 26%);
-  mask-composite: intersect;
-
-  /* The terrain comes into focus once, then drifts back as the page scrolls away from it. */
-  > * {
-    height: 100%;
-    animation: ${settle} 1.5s var(--ease) 0.1s both;
-  }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: ${drift} linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90vh;
-    }
-  }
-
-  figcaption {
-    display: none;
-  }
-
-  ${bp.md} {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    height: clamp(260px, 70vw, 420px);
-    margin: 0 calc(var(--gutter) * -1) 8px;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    -webkit-mask-composite: source-over;
-    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    mask-composite: add;
+    min-height: 0;
+    padding: calc(var(--nav-h) + clamp(40px, 7vw, 70px)) 0 0;
   }
 `
 
 const Opening = styled.div`
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: clamp(20px, 3vw, 32px);
-
-  .lead,
-  .links,
-  h1 .role {
-    animation: ${rise} 0.9s var(--ease) both;
-  }
-  h1 .role {
-    animation-delay: 0.25s;
-  }
-  .lead {
-    animation-delay: 0.35s;
-  }
-  .links {
-    animation-delay: 0.5s;
-  }
-  h1 .w {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: bottom;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-  }
-  h1 .w > span {
-    display: inline-block;
-    animation: ${lift} 1s var(--ease) both;
-  }
-  h1 .w + .w > span {
-    animation-delay: 0.09s;
-  }
+  width: fit-content;
 
   h1 {
-    font-size: clamp(54px, 10.5vw, 150px);
+    font-size: clamp(64px, 7.45vw, 112px);
     font-weight: 650;
-    line-height: 0.92;
+    line-height: 1.08;
     letter-spacing: -0.04em;
+    margin-left: -0.052em;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-right: 0.06em;
   }
-  h1 .name {
-    position: relative;
-    display: block;
-    width: fit-content;
-    padding-bottom: 0.08em;
-  }
-  h1 .role {
-    display: block;
-    margin-top: clamp(14px, 1.6vw, 22px);
-    font-size: clamp(17px, 1.7vw, 22px);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.005em;
-    color: var(--text-muted);
-  }
-  /* One orange rule under the name, drawn once on load. */
-  h1 .name::after {
-    content: "";
-    position: absolute;
-    left: 0.02em;
-    right: 0;
-    bottom: 0;
-    height: max(4px, 0.03em);
-    background: var(--accent);
+  h1 span {
+    display: inline-block;
     transform-origin: left;
-    animation: ${draw} 1.1s var(--ease) 0.45s both;
+    animation: ${lift} 0.88s var(--ease) backwards;
+  }
+  h1 span + span {
+    animation-delay: 90ms;
+  }
+  h1 i {
+    display: inline-block;
+    width: 0.134em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-left: 0.055em;
+    animation: ${rise} 0.5s var(--ease) 400ms backwards;
+  }
+  .role {
+    font-size: clamp(20px, 1.94vw, 29px);
+    letter-spacing: -0.025em;
+    font-weight: 530;
+    line-height: 1.3;
+    margin: 14px 0 24px;
+    animation: ${rise} 0.75s var(--ease) 160ms backwards;
+  }
+  .role span {
+    color: var(--accent-ink);
   }
   .lead {
-    max-width: 25em;
-    font-family: var(--font-display);
-    font-size: clamp(20px, 2.1vw, 28px);
-    font-weight: 450;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
+    max-width: min(39vw, 485px);
+    font-size: clamp(17px, 1.35vw, 20px);
+    color: var(--text-muted);
+    line-height: 1.58;
+    animation: ${rise} 0.75s var(--ease) 240ms backwards;
   }
   .lead a {
+    color: var(--text);
+    white-space: nowrap;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.16em;
+    text-underline-offset: 0.2em;
     text-decoration-color: var(--line-strong);
     transition: text-decoration-color 0.25s var(--ease);
   }
@@ -209,13 +103,67 @@ const Opening = styled.div`
   }
   .links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
-    font-size: 16px;
+    gap: 12px;
+    margin-top: 32px;
+    animation: ${rise} 0.75s var(--ease) 320ms backwards;
   }
-  .note {
-    font-size: 13.5px;
-    color: var(--text-faint);
+  .links a:last-child:not(:hover) {
+    background: var(--bg);
+  }
+
+  ${bp.md} {
+    width: 100%;
+    h1 {
+      font-size: min(13.6vw, 88px);
+    }
+    .role {
+      font-size: clamp(16px, 4.13vw, 25px);
+      margin: 12px 0 18px;
+    }
+    .lead {
+      max-width: 48ch;
+    }
+    .links {
+      margin-top: 24px;
+      gap: 9px;
+    }
+  }
+  ${bp.sm} {
+    .links a {
+      height: 46px;
+      padding: 0 15px;
+      gap: 8px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 360px) {
+    .links a {
+      padding: 0 10px;
+      font-size: 13px;
+    }
+  }
+`
+
+const Explore = styled.a`
+  position: absolute;
+  z-index: 1;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  animation: ${rise} 0.7s var(--ease) 500ms backwards;
+  svg {
+    transition: translate 0.35s var(--ease);
+  }
+  &:hover svg {
+    translate: 0 4px;
+  }
+  ${bp.md} {
+    display: none;
   }
 `
 
@@ -223,6 +171,9 @@ const Opening = styled.div`
    never moves the text around it; touch devices just get the link. */
 const PeekWrap = styled.span`
   position: relative;
+  ${bp.md} {
+    position: static;
+  }
 
   .pop {
     position: absolute;
@@ -310,40 +261,17 @@ const Peek = ({ href, to, title, note, where, children }) => {
   )
 }
 
-const InlineLink = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--text);
-  transition:
-    color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
-
-  svg {
-    transition: transform 0.35s var(--ease);
-  }
-  &:hover {
-    color: var(--accent-ink);
-    border-color: var(--accent);
-  }
-  &:hover svg {
-    transform: translateX(4px);
-  }
-`
-
 /* ---------- Body: a label in the margin, the content beside it ---------- */
 
 const Row = styled.section`
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: minmax(180px, 22%) minmax(0, 1fr);
   gap: 20px clamp(24px, 5vw, 72px);
   padding: clamp(40px, 6vw, 80px) 0;
   border-top: 1px solid var(--line-strong);
 
   ${bp.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   > h2 {
@@ -351,10 +279,28 @@ const Row = styled.section`
     top: calc(var(--nav-h) + 20px);
     align-self: start;
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: clamp(24px, 2.15vw, 32px);
     font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.4;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    &::after {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 3px;
+      margin-top: 16px;
+      background: var(--accent);
+      transform-origin: left;
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        &::after {
+          animation: draw-rule linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 24%;
+        }
+      }
+    }
 
     ${bp.md} {
       position: static;
@@ -362,6 +308,7 @@ const Row = styled.section`
   }
   > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(24px, 3.4vw, 44px);
     min-width: 0;
   }
@@ -382,6 +329,7 @@ const Prose = styled.div`
     line-height: 1.3;
     letter-spacing: -0.02em;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
   a {
     color: var(--text);
@@ -479,6 +427,7 @@ const About = styled.div`
   }
   .photo {
     aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
     overflow: hidden;
     max-width: 320px;
   }
@@ -490,24 +439,18 @@ const IndexPage = () => {
   return (
     <>
       <Hero aria-labelledby="hero-title">
-        <StageBox>
-          <Stage>
-            <TerrainFigure label="An illustrative animation of a drone surveying a terrain map and choosing to inspect uncertain, high-risk areas first." />
-          </Stage>
-        </StageBox>
         <Container>
           <Opening>
             <h1 id="hero-title">
-              <span className="name">
-                <span className="w">
-                  <span>Hari</span>
-                </span>{" "}
-                <span className="w">
-                  <span>Bhandari</span>
-                </span>
-              </span>{" "}
-              <span className="role">AI safety researcher and software engineer</span>
+              <span>Hari</span>{" "}
+              <span>
+                Bhandari
+                <i aria-hidden="true" />
+              </span>
             </h1>
+            <p className="role">
+              AI safety researcher <span>&amp;</span> software engineer
+            </p>
             <p className="lead">
               I'm a PhD researcher in{" "}
               <Peek
@@ -527,31 +470,30 @@ const IndexPage = () => {
               >
                 University of York
               </Peek>
-              , working on how a drone can tell when{" "}
-              <Peek
-                to="/research/"
-                title="SafeScout"
-                note="My PhD project: uncertainty-aware drone inspection for hazard assessment after disasters."
-                where="Read the research plan"
-              >
-                its own perception is unreliable
-              </Peek>
-              . Since 2015 I've loved building products that help businesses and make people's lives easier.
+              . I study how drones can tell when they can’t trust what they see and where to look again.
             </p>
             <div className="links">
-              <InlineLink to="/research/">
-                The research <Arrow size={14} />
-              </InlineLink>
-              <InlineLink to="/playground/">
-                Try the playground <Arrow size={14} />
-              </InlineLink>
-              <InlineLink to="/log/">
-                Research log <Arrow size={14} />
-              </InlineLink>
+              <Button to="/research/">
+                Explore research <Arrow size={18} />
+              </Button>
+              <Button to="/playground/" variant="secondary">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M4 2.8a.6.6 0 0 1 .9-.52l8.4 5.2a.6.6 0 0 1 0 1.04l-8.4 5.2a.6.6 0 0 1-.9-.52Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+                Playground
+              </Button>
             </div>
-            <p className="note">Tap or click the terrain to send the drone there. It is an illustration, not data.</p>
           </Opening>
+          <Explore href="#research">
+            <Arrow dir="down" size={19} /> Scroll to explore
+          </Explore>
         </Container>
+        <Survey />
       </Hero>
 
       <Container>

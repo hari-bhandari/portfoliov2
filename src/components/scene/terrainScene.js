@@ -812,7 +812,7 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
       if (loc >= 0) gl.disableVertexAttribArray(loc)
     })
 
-  const useScene = (p, alpha) => {
+  const bindScene = (p, alpha) => {
     gl.useProgram(p.program)
     gl.uniformMatrix4fv(p.loc("uView"), false, view)
     gl.uniformMatrix4fv(p.loc("uProj"), false, proj)
@@ -855,7 +855,7 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     // The surface, depth first and then colour, so that only the nearest slope is shaded. It is pushed
     // back a touch so the points lying on it are not cut in half by it.
     const s = surfaceProg
-    useScene(s, 1 - 0.12 * (1 - colors.light))
+    bindScene(s, 1 - 0.12 * (1 - colors.light))
     gl.uniform1f(s.loc("uFTime"), elapsed)
     gl.uniform1f(s.loc("uFIntro"), intro)
     gl.uniform1f(s.loc("uFLight"), colors.light)
@@ -878,7 +878,7 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
 
     // The sample points, hidden where a nearer slope stands in front of them.
     const t = pointProg
-    useScene(t, 1 + 1.1 * colors.light)
+    bindScene(t, 1 + 1.1 * colors.light)
     gl.drawArrays(gl.POINTS, 0, count)
     unbindAttrs(t, SCENE_ATTRS)
     gl.disable(gl.DEPTH_TEST)

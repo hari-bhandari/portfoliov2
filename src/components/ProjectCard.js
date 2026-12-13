@@ -32,7 +32,7 @@ const Card = styled.article`
   grid-template-columns: ${p => (p.$wide ? "minmax(0, 0.9fr) minmax(0, 1.1fr)" : "1fr")};
 
   ${bp.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `
 
@@ -43,6 +43,7 @@ const Body = styled.div`
   gap: 14px;
 
   h3 {
+    overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: ${p => (p.$wide ? "clamp(30px, 3.4vw, 42px)" : "clamp(26px, 2.6vw, 32px)")};
@@ -58,6 +59,7 @@ const Body = styled.div`
 
 const Meta = styled.div`
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -105,6 +107,7 @@ const Stage = styled.div`
   overflow: hidden;
 
   ${bp.md} {
+    padding: 16px;
     border-left: 0;
     border-top: 1px solid var(--line);
     border-radius: 0 0 var(--radius) var(--radius);

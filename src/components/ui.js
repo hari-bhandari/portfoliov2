@@ -16,7 +16,7 @@ export const Container = styled.div`
 `
 
 export const Section = styled.section`
-  padding: clamp(64px, 9vw, 124px) 0;
+  padding: clamp(48px, 7vw, 96px) 0;
   position: relative;
 
   /* A hairline that fades out at both ends, instead of a hard rule across the page. */
@@ -110,10 +110,10 @@ const buttonBase = css`
     border-color 0.25s var(--ease);
 
   svg {
-    transition: transform 0.4s var(--ease);
+    transition: translate 0.4s var(--ease);
   }
   &:hover svg {
-    transform: translateX(4px);
+    translate: 3px 0;
   }
   &:active {
     transform: translateY(1px);
@@ -126,8 +126,8 @@ const primary = css`
   color: var(--bg);
   border: 1px solid var(--text);
   &:hover {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
     color: var(--on-accent);
   }
 `
@@ -136,7 +136,7 @@ const secondary = css`
   ${buttonBase};
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--text);
+  border: 1px solid var(--line-strong);
   &:hover {
     background: var(--text);
     color: var(--bg);
@@ -205,10 +205,10 @@ const TextLinkStyled = styled(Link)`
     border-color: var(--accent);
   }
   svg {
-    transition: transform 0.4s var(--ease);
+    transition: translate 0.4s var(--ease);
   }
   &:hover svg {
-    transform: translateX(3px);
+    translate: 3px 0;
   }
 `
 
@@ -288,8 +288,46 @@ export const Prose = styled.div`
 
 export const PageHero = styled.header`
   position: relative;
-  padding: calc(var(--nav-h) + clamp(56px, 10vw, 120px)) 0 clamp(48px, 7vw, 88px);
+  padding: calc(var(--nav-h) + clamp(40px, 6vw, 88px)) 0 clamp(36px, 5vw, 72px);
   overflow: hidden;
+  isolation: isolate;
+  background-color: var(--bg);
+
+  @media (min-width: 1050px) {
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      right: 0;
+      top: var(--nav-h);
+      width: min(45%, calc(50% - 220px));
+      height: min(100% - var(--nav-h), 530px);
+      background: url("/ridge-small.webp") no-repeat right bottom / auto 113%;
+      mask-image: linear-gradient(to right, transparent 4%, black 70%), linear-gradient(to top, transparent, black 28%);
+      mask-composite: intersect;
+      mix-blend-mode: multiply;
+      animation: ridge-in 1.1s var(--ease) backwards;
+    }
+    :root[data-theme="dark"] &::before {
+      mix-blend-mode: screen;
+      filter: invert(1);
+      opacity: 0.8;
+    }
+    ${Lede} {
+      max-width: min(62ch, 58vw);
+    }
+  }
+  h1::after {
+    content: "";
+    display: block;
+    height: 4px;
+    width: 56px;
+    background: var(--accent);
+    margin-top: 24px;
+    transform-origin: left;
+    animation: draw-rule 0.85s var(--ease) 0.2s backwards;
+  }
 
   &::after {
     content: "";

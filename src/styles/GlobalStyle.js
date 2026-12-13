@@ -7,12 +7,12 @@ const GlobalStyle = createGlobalStyle`
     /* Labels and figures use the same face; the name is kept so components need no changes. */
     --font-mono: var(--font-sans);
 
-    --max: 1160px;
+    --max: 1240px;
     --gutter: clamp(20px, 5vw, 48px);
     --radius: 14px;
     --radius-sm: 8px;
     --pill: 999px;
-    --nav-h: 64px;
+    --nav-h: clamp(68px, 6.3vw, 90px);
 
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     /* Custom cursors, each falling back to the system one. The arrow is a two-tone dart, a small nod to
@@ -38,7 +38,7 @@ const GlobalStyle = createGlobalStyle`
     --line-strong: rgba(232, 236, 240, 0.22);
     --text: #eef0f2;
     --text-muted: #a4abb3;
-    --text-faint: #7d858e;
+    --text-faint: #949ca5;
     --accent: #ff6a2b;
     --accent-2: #ff6a2b;
     --accent-soft: rgba(255, 106, 43, 0.14);
@@ -64,7 +64,7 @@ const GlobalStyle = createGlobalStyle`
     --line-strong: rgba(16, 20, 24, 0.2);
     --text: #101418;
     --text-muted: #4d555e;
-    --text-faint: #6b737c;
+    --text-faint: #626a73;
     --accent: #e4480c;
     --accent-2: #e4480c;
     --accent-soft: rgba(228, 72, 12, 0.08);
@@ -207,7 +207,9 @@ const GlobalStyle = createGlobalStyle`
     from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(8px); }
     to { opacity: 1; transform: none; filter: none; }
   }
-  main[data-route] { animation: page-in 0.6s var(--ease) both; }
+  @keyframes draw-rule { from { transform: scaleX(0); } }
+  @keyframes ridge-in { from { opacity: 0; translate: 0 24px; } }
+  main[data-route]:not(:has(#hero-title)) { animation: page-in 0.5s var(--ease) backwards; }
 
   /* Cross-fade between themes where the browser supports view transitions. */
   ::view-transition-old(root),
@@ -223,6 +225,7 @@ const GlobalStyle = createGlobalStyle`
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       transition-delay: 0ms !important;

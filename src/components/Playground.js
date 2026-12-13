@@ -121,7 +121,7 @@ const Wrap = styled.div`
   background: var(--surface);
 
   ${bp.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `
 
@@ -151,8 +151,8 @@ const Board = styled.div`
     border: 1px solid var(--line-strong);
   }
   .lenses button {
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 clamp(7px, 2.4vw, 12px);
     border: 0;
     border-right: 1px solid var(--line-strong);
     background: transparent;
@@ -161,6 +161,9 @@ const Board = styled.div`
     letter-spacing: inherit;
     text-transform: inherit;
     cursor: var(--cursor-link);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
   }
   .lenses button:last-child {
     border-right: 0;
@@ -412,8 +415,8 @@ const Panel = styled.div`
     color: var(--bg);
   }
   .actions button[data-primary="true"]:hover:not(:disabled) {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
     color: var(--on-accent);
   }
   .actions button:disabled {

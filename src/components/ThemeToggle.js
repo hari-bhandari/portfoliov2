@@ -7,28 +7,34 @@ const Toggle = styled.button`
   display: grid;
   place-items: center;
   border-radius: var(--pill);
-  border: 1px solid var(--line-strong);
+  border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text);
   cursor: var(--cursor-link);
   transition:
     color 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+    background 0.3s var(--ease);
 
   &:hover {
     color: var(--text);
-    border-color: var(--line-strong);
+    background: var(--surface-2);
   }
 
   svg {
     transition: transform 0.4s var(--ease);
   }
-  &[data-theme="light"] svg {
-    transform: rotate(180deg);
+  &:hover svg {
+    transform: rotate(24deg);
+  }
+  .moon,
+  :root[data-theme="light"] & .sun {
+    display: none;
+  }
+  :root[data-theme="light"] & .moon {
+    display: block;
   }
 `
 
-// A half-filled disc: reads as "contrast" in either theme rather than a sun or moon.
 const ThemeToggle = () => {
   const [theme, setTheme] = useState(null)
 
@@ -77,9 +83,21 @@ const ThemeToggle = () => {
       data-theme={theme || undefined}
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
     >
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-        <circle cx="9" cy="9" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" />
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      >
+        <path className="moon" d="M21 13A9.2 9.2 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z" />
+        <g className="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </g>
       </svg>
     </Toggle>
   )

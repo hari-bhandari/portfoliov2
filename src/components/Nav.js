@@ -3,12 +3,12 @@ import styled from "styled-components"
 import { Link } from "gatsby"
 import LogoMark from "./LogoMark"
 import ThemeToggle from "./ThemeToggle"
-import { bp } from "./ui"
+import { Arrow, bp } from "./ui"
 
 export const navLinks = [
   { label: "Research", to: "/research/" },
   { label: "Playground", to: "/playground/" },
-  { label: "Log", to: "/log/" },
+  { label: "Research log", to: "/log/" },
   { label: "Work", to: "/projects/" },
   { label: "Experience", to: "/experience/" },
   { label: "About", to: "/about/" },
@@ -42,17 +42,29 @@ const Inner = styled.nav`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
+  @media (min-width: 901px) and (max-width: 1000px) {
+    padding: 0 24px;
+    ul a {
+      font-size: 14px;
+    }
+  }
 `
 
 const Brand = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-height: 44px;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 21px;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
   color: var(--text);
+  @media (max-width: 360px) {
+    font-size: 16px;
+  }
 `
 
 const Links = styled.ul`
@@ -73,8 +85,10 @@ const Links = styled.ul`
     display: flex;
     align-items: center;
     gap: 7px;
-    padding: 0 13px;
+    padding: 0 clamp(8px, 1.12vw, 18px);
     font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
     color: var(--text-muted);
     transition: color 0.25s var(--ease);
 
@@ -83,7 +97,7 @@ const Links = styled.ul`
       position: absolute;
       left: 13px;
       right: 13px;
-      bottom: -1px;
+      bottom: calc(50% - 17px);
       height: 2px;
       background: var(--accent);
       transform: scaleX(0);
@@ -94,10 +108,6 @@ const Links = styled.ul`
     &[aria-current="page"] {
       color: var(--text);
     }
-    &:hover::before,
-    &[aria-current="page"]::before {
-      color: var(--accent-ink);
-    }
     &:hover::after,
     &[aria-current="page"]::after {
       transform: scaleX(1);
@@ -107,15 +117,45 @@ const Links = styled.ul`
 
 const Actions = styled.div`
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    font-weight: 550;
+    font-size: 15px;
+    border-radius: var(--pill);
+    border: 1px solid var(--line-strong);
+    transition:
+      color 0.25s,
+      background 0.25s;
+    ${bp.md} {
+      display: none;
+    }
+  }
+  a:hover,
+  a[aria-current] {
+    color: var(--bg);
+    background: var(--text);
+  }
+  a svg {
+    transition: translate 0.3s var(--ease);
+  }
+  a:hover svg {
+    translate: 2px -2px;
+  }
 `
 
 const MenuButton = styled.button`
   display: none;
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--pill);
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text);
@@ -222,9 +262,7 @@ const Sheet = styled.div`
   a[aria-current="page"] {
     color: var(--accent);
   }
-  small {
-    font-family: var(--font-mono);
-    font-size: 12px;
+  svg {
     color: var(--text-faint);
   }
 `
@@ -264,6 +302,13 @@ const Nav = ({ pathname }) => {
   useEffect(() => {
     if (!open) return undefined
     document.body.style.overflow = "hidden"
+    const behindMenu = document.querySelectorAll("#main, footer")
+    behindMenu.forEach(el => el.setAttribute("inert", ""))
+    const desktop = window.matchMedia("(min-width: 901px)")
+    const onResize = () => {
+      if (desktop.matches) setOpen(false)
+    }
+    desktop.addEventListener("change", onResize)
     const onKey = e => {
       if (e.key === "Escape") {
         setOpen(false)
@@ -273,6 +318,8 @@ const Nav = ({ pathname }) => {
     window.addEventListener("keydown", onKey)
     return () => {
       document.body.style.overflow = ""
+      behindMenu.forEach(el => el.removeAttribute("inert"))
+      desktop.removeEventListener("change", onResize)
       window.removeEventListener("keydown", onKey)
     }
   }, [open])
@@ -283,19 +330,24 @@ const Nav = ({ pathname }) => {
       <Bar data-scrolled={scrolled} data-open={open}>
         <Inner aria-label="Main">
           <Brand to="/" aria-label="Hari Bhandari, home">
-            <LogoMark size={30} />
+            <LogoMark size={34} />
             <span>Hari Bhandari</span>
           </Brand>
           <Links>
-            {navLinks.map(link => (
-              <li key={link.to}>
-                <Link to={link.to} partiallyActive>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks
+              .filter(link => link.to !== "/contact/")
+              .map(link => (
+                <li key={link.to}>
+                  <Link to={link.to} partiallyActive>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
           </Links>
           <Actions>
+            <Link to="/contact/">
+              Contact <Arrow dir="upRight" />
+            </Link>
             <ThemeToggle />
             <MenuButton
               ref={buttonRef}
@@ -314,9 +366,15 @@ const Nav = ({ pathname }) => {
         <ul>
           {navLinks.map((link, i) => (
             <li key={link.to}>
-              <Link to={link.to} partiallyActive tabIndex={open ? 0 : -1} style={{ "--n": i }}>
+              <Link
+                to={link.to}
+                partiallyActive
+                tabIndex={open ? 0 : -1}
+                style={{ "--n": i }}
+                onClick={() => setOpen(false)}
+              >
                 {link.label}
-                <small>0{i + 1}</small>
+                <Arrow size={24} />
               </Link>
             </li>
           ))}

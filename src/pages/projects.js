@@ -8,6 +8,7 @@ import { Arrow, Container, Eyebrow, Lede, PageHero, Section, SectionHeading, Tag
 
 const Featured = styled.div`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 `
 
