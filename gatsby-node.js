@@ -14,12 +14,28 @@ exports.createPages = ({ actions }) => {
   })
 }
 
-// The research log as an RSS feed at /log.xml, so progress can be followed from a feed reader.
-exports.onPostBuild = () => {
+exports.onPostBuild = async ({ graphql, reporter }) => {
   const fs = require("fs")
   const log = require("./src/content/log.json")
   const site = "https://haribhandari.me"
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+
+  // One flat /sitemap.xml listing every page, each with the date the content last changed.
+  const pages = await graphql(`{ allSitePage { nodes { path } } }`)
+  if (pages.errors) reporter.panic("Could not list the pages for sitemap.xml", pages.errors)
+  const urls = pages.data.allSitePage.nodes
+    .map(node => node.path)
+    .filter(p => !/^\/(dev-)?404/.test(p))
+    .sort()
+    .map(p => `  <url><loc>${esc(site + p)}</loc><lastmod>${log.updated}</lastmod></url>`)
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
+`
+  fs.writeFileSync(path.join(__dirname, "public", "sitemap.xml"), sitemap)
+
+  // The research log as an RSS feed at /log.xml, so progress can be followed from a feed reader.
   const items = log.entries
     .map(e => {
       const body = [e.body, ...e.points.map(p => `${p}.`)].join(" ")

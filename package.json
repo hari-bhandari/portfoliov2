@@ -22,7 +22,6 @@
     "gatsby-plugin-image": "^3.16.0",
     "gatsby-plugin-manifest": "^5.16.0",
     "gatsby-plugin-sharp": "^5.16.0",
-    "gatsby-plugin-sitemap": "^6.16.0",
     "gatsby-plugin-styled-components": "^6.16.0",
     "gatsby-source-filesystem": "^5.16.0",
     "react": "^18.3.1",

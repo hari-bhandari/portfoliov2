@@ -13,13 +13,7 @@ module.exports = {
     "gatsby-plugin-styled-components",
     "gatsby-plugin-image",
     "gatsby-plugin-sharp",
-    {
-      // Each URL carries the date the content last changed; the default changefreq and priority are dropped.
-      resolve: "gatsby-plugin-sitemap",
-      options: {
-        serialize: ({ path }) => ({ url: path, lastmod: require("./src/content/log.json").updated }),
-      },
-    },
+    // The sitemap is a single file, /sitemap.xml, written in gatsby-node.js.
     {
       resolve: "gatsby-plugin-manifest",
       options: {

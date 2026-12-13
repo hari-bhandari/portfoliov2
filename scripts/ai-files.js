@@ -90,7 +90,7 @@ ${pubs.join("\n")}
 
 - [Full site as one Markdown file](${site}/llms-full.txt)
 - [Research log RSS feed](${site}/log.xml)
-- [Sitemap](${site}/sitemap-index.xml)
+- [Sitemap](${site}/sitemap.xml)
 
 ${permission}
 `

@@ -28,4 +28,4 @@ User-agent: DuckAssistBot
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://haribhandari.me/sitemap-index.xml
+Sitemap: https://haribhandari.me/sitemap.xml

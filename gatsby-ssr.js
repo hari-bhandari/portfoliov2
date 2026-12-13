@@ -9,6 +9,7 @@ export const onRenderBody = ({ setHtmlAttributes, setPreBodyComponents, setHeadC
   setHtmlAttributes({ lang: "en-GB" })
   setHeadComponents([
     <meta key="color-scheme" name="color-scheme" content="dark light" />,
+    <link key="sitemap" rel="sitemap" type="application/xml" href="/sitemap.xml" />,
     // One grotesque sets everything above the fold; fetch it before CSS asks.
     ...["schibsted-grotesk-latin"].map(name => (
       <link

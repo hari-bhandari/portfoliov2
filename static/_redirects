@@ -2,3 +2,8 @@
 # so the rule wins even where a file exists at the requested path.
 http://www.haribhandari.me/*   https://haribhandari.me/:splat  301!
 https://www.haribhandari.me/*  https://haribhandari.me/:splat  301!
+
+# The sitemap used to be an index plus one child file. It is now the single
+# /sitemap.xml; the old addresses still point at it for crawlers that kept them.
+/sitemap-index.xml  /sitemap.xml  301!
+/sitemap-0.xml      /sitemap.xml  301!
