@@ -123,20 +123,47 @@ uniform mat4 uProj;
 uniform float uTime;
 uniform float uSize;
 uniform float uPixelRatio;
+uniform float uIntro;
+uniform float uSweep;
+uniform vec3 uPointer;
+uniform vec4 uPulse;
 uniform vec4 uHazards[4];
 uniform float uResolved[4];
 varying float vBright;
 varying float vRisk;
 varying float vScan;
 varying float vFog;
+varying float vGlow;
+varying float vTint;
 
 void main() {
-  vec4 mv = uView * vec4(aPos, 1.0);
+  vec3 p = aPos;
+
+  // Arrival: the survey fills in from the far ridge towards the viewer, each point rising into place.
+  float order = (aPos.z / 8.5 + 0.5) * 0.55 + aRand * 0.22;
+  float rise = smoothstep(order, order + 0.28, uIntro * 1.08);
+  p.y = mix(-1.9, aPos.y, rise * (2.0 - rise));
+
+  // The ground swells a little under the pointer, like a lens passing over the map.
+  vec2 dq = aPos.xz - uPointer.xy;
+  float lens = exp(-dot(dq, dq) / 1.25) * uPointer.z;
+  p.y += lens * 0.3;
+
+  // Each inspection sends one ring out across the terrain.
+  float pd = length(aPos.xz - uPulse.xy) - uPulse.z * 2.3;
+  float pulse = exp(-(pd * pd) / 0.05) * uPulse.w;
+  p.y += pulse * 0.14;
+
+  // Now and then a survey line sweeps the whole field.
+  float sd = aPos.x - uSweep;
+  float sweep = exp(-(sd * sd) / 0.1);
+
+  vec4 mv = uView * vec4(p, 1.0);
   gl_Position = uProj * mv;
 
   float f = fract(aPos.y * 3.2);
   float d = min(f, 1.0 - f);
-  float contour = 1.0 - smoothstep(0.0, 0.09, d);
+  float contour = 1.0 - smoothstep(0.02, 0.13, d);
 
   float risk = 0.0;
   for (int i = 0; i < 4; i++) {
@@ -145,11 +172,17 @@ void main() {
     risk += g * uHazards[i].w * (1.0 - uResolved[i]);
   }
   vRisk = clamp(risk, 0.0, 1.0);
+  // Uncertain ground does not sit still: its points flicker until the drone has looked.
+  float shimmer = vRisk * (0.5 + 0.5 * sin(uTime * 4.2 + aRand * 43.0));
+
   vScan = aSeen > 0.0 ? exp(-(uTime - aSeen) / 3.2) : 0.0;
-  vBright = 0.3 + contour * 0.55 + aRand * 0.1;
+  float high = smoothstep(-1.1, 1.5, aPos.y);
+  vBright = (0.2 + contour * 0.66 + high * 0.16 + aRand * 0.08) * rise;
+  vGlow = (lens * 0.55 + pulse * 0.9 + sweep * 0.3 + shimmer * 0.35) * rise;
+  vTint = clamp(pulse * 0.9 + lens * 0.5, 0.0, 1.0);
   vFog = smoothstep(-24.0, -13.0, mv.z);
 
-  float size = uSize * (1.0 + contour * 0.5 + vRisk * 0.9 + vScan * 0.6);
+  float size = uSize * (0.8 + contour * 0.85 + vRisk * 0.8 + shimmer * 0.7 + vScan * 0.6 + lens * 0.7 + pulse + sweep * 0.35);
   gl_PointSize = size * uPixelRatio * (17.0 / -mv.z);
 }`
 
@@ -162,13 +195,15 @@ varying float vBright;
 varying float vRisk;
 varying float vScan;
 varying float vFog;
+varying float vGlow;
+varying float vTint;
 
 void main() {
   float r = length(gl_PointCoord - 0.5);
   if (r > 0.5) discard;
   float edge = smoothstep(0.5, 0.25, r);
-  vec3 col = mix(uInk, uAccent, smoothstep(0.08, 0.7, vRisk));
-  float a = clamp((vBright + vRisk * 0.75 + vScan * 0.55) * edge * vFog * uAlpha, 0.0, 1.0);
+  vec3 col = mix(uInk, uAccent, max(smoothstep(0.08, 0.7, vRisk), vTint));
+  float a = clamp((vBright + vRisk * 0.75 + vScan * 0.55 + vGlow) * edge * vFog * uAlpha, 0.0, 1.0);
   gl_FragColor = vec4(col * a, a);
 }`
 
@@ -262,8 +297,8 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
   const simpleProg = compile(gl, SIMPLE_VS, SIMPLE_FS)
 
   /* ---- Terrain buffers ---- */
-  const NX = small ? 104 : 150
-  const NZ = small ? 68 : 98
+  const NX = small ? 112 : 196
+  const NZ = small ? 74 : 128
   const count = NX * NZ
   const positions = new Float32Array(count * 3)
   const seen = new Float32Array(count)
@@ -304,6 +339,7 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
   const beam = makeOverlay(2, i => (i === 0 ? 1 : 0.1))
   const trail = makeOverlay(TRAIL, i => (i / (TRAIL - 1)) ** 1.6)
   const marker = makeOverlay(1, () => 1)
+  const halo = makeOverlay(1, () => 1)
 
   /* ---- Uniform state ---- */
   let theme = readTheme()
@@ -311,6 +347,8 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
   const resolvedU = new Float32Array(4)
   let view = lookAt([0, 6, 11], [0, 0, 0])
   let proj = perspective((34 * Math.PI) / 180, width() / height(), 0.1, 60)
+  // 0 to 1 over the first couple of seconds on screen; the terrain builds itself as it goes.
+  let intro = reducedMotion ? 1 : 0
 
   /* ---- Mission state ---- */
   const ALT = 1.25
@@ -325,6 +363,8 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
   let hoverT = 0
   let current = null
   let cycleRest = 0
+  // The ring an inspection sends out: where it started and when.
+  const pulse = { x: 0, z: 0, t0: -100 }
 
   const spawnHazards = () => {
     hazards = []
@@ -393,7 +433,8 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     beam.pos.set([pos[0], pos[1], pos[2], pos[0], ground + 0.03, pos[2]])
     for (let i = 0; i < TRAIL; i++) trail.pos.set(trailPts[i], i * 3)
     marker.pos.set(pos)
-    ;[ring, beam, trail, marker].forEach(o => {
+    halo.pos.set(pos)
+    ;[ring, beam, trail, marker, halo].forEach(o => {
       gl.bindBuffer(gl.ARRAY_BUFFER, o.posBuf)
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, o.pos)
     })
@@ -450,6 +491,9 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     if (phase === "transit" && current && dist < 0.22) {
       phase = "inspect"
       hoverT = 1.4
+      pulse.x = current.x
+      pulse.z = current.z
+      pulse.t0 = time
     }
     if (phase === "inspect") {
       hoverT -= dt
@@ -476,10 +520,16 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
   }
 
   /* ---- Camera with gentle orbit and pointer parallax ---- */
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
+  const FOV = (34 * Math.PI) / 180
+  const GROUND = -0.7
+  // gx, gz, gs: where the pointer's line of sight meets the ground, and how strongly it shows.
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, cx: 0, cy: 0, seen: false, gx: 0, gz: 0, gs: 0 }
   const onPointer = e => {
     pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2
     pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2
+    pointer.cx = e.clientX
+    pointer.cy = e.clientY
+    pointer.seen = e.pointerType === "mouse"
   }
   if (!reducedMotion) window.addEventListener("pointermove", onPointer, { passive: true })
 
@@ -491,7 +541,40 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     const radius = wide ? (small ? 11.5 : 10.2) : small ? 13.2 : 12.4
     const elev = (wide ? 6.4 : 7.4) - pointer.y * 0.5
     const target = wide ? [0, -0.9, 0.4] : [0.9, -1.1, 0.2]
-    view = lookAt([Math.sin(angle) * radius, elev, Math.cos(angle) * radius], target)
+    const eye = [Math.sin(angle) * radius, elev, Math.cos(angle) * radius]
+    view = lookAt(eye, target)
+
+    // Cast the pointer onto the ground plane, so the terrain can answer where it actually is.
+    let hit = false
+    if (pointer.seen) {
+      const rect = canvas.getBoundingClientRect()
+      const nx = ((pointer.cx - rect.left) / (rect.width || 1)) * 2 - 1
+      const ny = 1 - ((pointer.cy - rect.top) / (rect.height || 1)) * 2
+      if (Math.abs(nx) <= 1 && Math.abs(ny) <= 1) {
+        // The view matrix rows are the camera's right, up and backward axes.
+        const t = Math.tan(FOV / 2)
+        const a = nx * t * (rect.width / (rect.height || 1))
+        const b = ny * t
+        const dx = view[0] * a + view[1] * b - view[2]
+        const dy = view[4] * a + view[5] * b - view[6]
+        const dz = view[8] * a + view[9] * b - view[10]
+        if (dy < -1e-4) {
+          const k = (GROUND - eye[1]) / dy
+          const hx = eye[0] + dx * k
+          const hz = eye[2] + dz * k
+          if (Math.abs(hx) < SIZE_X / 2 + 1 && Math.abs(hz) < SIZE_Z / 2 + 1) {
+            hit = true
+            if (pointer.gs < 0.02) {
+              pointer.gx = hx
+              pointer.gz = hz
+            }
+            pointer.gx += (hx - pointer.gx) * 0.16
+            pointer.gz += (hz - pointer.gz) * 0.16
+          }
+        }
+      }
+    }
+    pointer.gs += ((hit ? 1 : 0) - pointer.gs) * 0.07
   }
 
   /* ---- Drawing ---- */
@@ -527,13 +610,20 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     gl.uniformMatrix4fv(t.loc("uView"), false, view)
     gl.uniformMatrix4fv(t.loc("uProj"), false, proj)
     gl.uniform1f(t.loc("uTime"), elapsed)
-    gl.uniform1f(t.loc("uSize"), small ? 2.1 : 2.3)
+    gl.uniform1f(t.loc("uSize"), small ? 2.1 : 2.0)
+    gl.uniform1f(t.loc("uIntro"), intro)
+    // One pass across the field every 12 seconds; off the map the rest of the time.
+    const sweepT = reducedMotion ? 9 : elapsed % 12
+    gl.uniform1f(t.loc("uSweep"), -SIZE_X / 2 - 1.5 + (sweepT / 3.6) * (SIZE_X + 3))
+    gl.uniform3f(t.loc("uPointer"), pointer.gx, pointer.gz, pointer.gs)
+    const age = elapsed - pulse.t0
+    gl.uniform4f(t.loc("uPulse"), pulse.x, pulse.z, age, reducedMotion || age > 4 ? 0 : Math.exp(-age * 0.85))
     gl.uniform1f(t.loc("uPixelRatio"), pixelRatio)
     gl.uniform4fv(t.loc("uHazards"), hazardsU)
     gl.uniform1fv(t.loc("uResolved"), resolvedU)
     gl.uniform3fv(t.loc("uInk"), theme.ink)
     gl.uniform3fv(t.loc("uAccent"), theme.accent)
-    gl.uniform1f(t.loc("uAlpha"), theme.light ? 2.6 : 0.62)
+    gl.uniform1f(t.loc("uAlpha"), theme.light ? 2.6 : 0.8)
     bindAttr(t, "aPos", posBuf, 3)
     bindAttr(t, "aSeen", seenBuf, 1)
     bindAttr(t, "aRand", randBuf, 1)
@@ -545,8 +635,8 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     gl.useProgram(s.program)
     gl.uniformMatrix4fv(s.loc("uView"), false, view)
     gl.uniformMatrix4fv(s.loc("uProj"), false, proj)
-    gl.uniform3fv(s.loc("uColor"), theme.ink)
-    const draw = (o, mode, opacity, round = 0, pointSize = 1) => {
+    const draw = (o, mode, opacity, round = 0, pointSize = 1, color = theme.ink) => {
+      gl.uniform3fv(s.loc("uColor"), color)
       gl.uniform1f(s.loc("uOpacity"), opacity)
       gl.uniform1f(s.loc("uRound"), round)
       gl.uniform1f(s.loc("uPointSize"), pointSize)
@@ -554,10 +644,19 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
       bindAttr(s, "aAlpha", o.alphaBuf, 1)
       gl.drawArrays(mode, 0, o.n)
     }
-    draw(trail, gl.LINE_STRIP, 0.5)
-    draw(ring, gl.LINE_LOOP, 0.55)
-    draw(beam, gl.LINES, 0.35)
-    draw(marker, gl.POINTS, 1, 1, 9 * pixelRatio)
+    draw(trail, gl.LINE_STRIP, 0.75, 0, 1, theme.accent)
+    draw(ring, gl.LINE_LOOP, 0.6)
+    draw(beam, gl.LINES, 0.4)
+    // The drone: a soft breathing halo in the accent colour, with the craft itself on top.
+    draw(
+      halo,
+      gl.POINTS,
+      0.2 + 0.08 * Math.sin(elapsed * 2.4),
+      1,
+      (26 + 4 * Math.sin(elapsed * 2.4)) * pixelRatio,
+      theme.accent,
+    )
+    draw(marker, gl.POINTS, 1, 1, 10 * pixelRatio)
     unbindAttrs(s, ["aPos", "aAlpha"])
   }
 
@@ -588,6 +687,7 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     } else slowFrames = Math.max(0, slowFrames - 1)
 
     elapsed += dt
+    intro = Math.min(1, intro + dt / 2.4)
     step(dt, elapsed)
     placeCamera(elapsed)
     render()
@@ -629,7 +729,7 @@ export function createTerrainScene(canvas, { reducedMotion = false, onStatus, va
     stop()
     window.removeEventListener("pointermove", onPointer)
     canvas.removeEventListener("webglcontextlost", onLost)
-    ;[posBuf, seenBuf, randBuf, ...[ring, beam, trail, marker].flatMap(o => [o.posBuf, o.alphaBuf])].forEach(b =>
+    ;[posBuf, seenBuf, randBuf, ...[ring, beam, trail, marker, halo].flatMap(o => [o.posBuf, o.alphaBuf])].forEach(b =>
       gl.deleteBuffer(b),
     )
     gl.deleteProgram(terrainProg.program)
